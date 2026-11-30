@@ -1,261 +1,196 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ja">
 <head>
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-ND9ZBPRL"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-</script>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>お問い合わせありがとうございます｜株式会社Cominka</title>
-<meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#E24624">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css">
-<!-- コンバージョン計測タグ（Google広告 / GTM）はここに設置してください -->
-<style>
-  .site-header__inner { justify-content: center; }
-  .ty-hero { padding: 56px 0 0; }
-  .ty-hero__panel { position: relative; background: var(--white); border-radius: 48px; padding: 80px 72px; display: grid; grid-template-columns: minmax(0, 1fr) 400px; gap: 64px; align-items: center; overflow: hidden; }
-  .ty-hero__panel::before { content: ""; position: absolute; width: 520px; height: 520px; border-radius: 50%; background: var(--pink); right: -140px; top: -180px; }
-  .ty-hero__copy { position: relative; display: flex; flex-direction: column; gap: 24px; }
-  .ty-check { width: 72px; height: 72px; border-radius: 50%; background: var(--orange); color: var(--white); display: flex; align-items: center; justify-content: center; box-shadow: var(--shadow-orange); animation: ty-pop .6s cubic-bezier(.2, 1.4, .4, 1) both; }
-  .ty-check svg { width: 36px; height: 36px; }
-  .ty-check path { stroke-dasharray: 30; stroke-dashoffset: 30; animation: ty-draw .5s .35s ease forwards; }
-  @keyframes ty-pop { from { transform: scale(.4); opacity: 0; } to { transform: none; opacity: 1; } }
-  @keyframes ty-draw { to { stroke-dashoffset: 0; } }
-  .ty-eb { font-family: var(--ff-num); font-size: 22px; color: var(--orange); letter-spacing: .04em; line-height: 1; }
-  .ty-title { font-size: 46px; font-weight: 900; line-height: 1.45; }
-  .ty-lead { font-size: 18px; font-weight: 500; color: var(--brown-2); line-height: 1.9; }
-  .ty-lead b { color: var(--orange-dark); }
-  .ty-hero .btn { align-self: flex-start; }
-  .ty-hero .btn__arrow svg { transform: rotate(90deg); }
-  .ty-hero__visual { position: relative; height: 460px; }
-  .ty-hero__arch { position: absolute; inset: 0; border-radius: 200px 200px 28px 28px; overflow: hidden; background: var(--beige); }
-  .ty-hero__arch img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; }
-  .ty-hero__bubble { position: absolute; left: -36px; bottom: 36px; background: var(--white); border-radius: 18px 18px 18px 4px; padding: 14px 18px; box-shadow: 0 12px 30px rgba(46, 38, 34, .12); font-size: 14px; font-weight: 900; line-height: 1.6; }
-  .ty-hero__bubble span { display: block; font-size: 12px; font-weight: 700; color: var(--orange-dark); }
-
-  .ty-sec { padding: 104px 0 0; }
-  .ty-sec .wrap { display: flex; flex-direction: column; gap: 40px; }
-
-  /* 日程予約（TimeRex） */
-  .ty-book { background: var(--orange); border-radius: 48px; padding: 72px 64px 64px; display: flex; flex-direction: column; gap: 32px; align-items: center; box-shadow: 0 30px 60px rgba(226, 70, 36, .22); }
-  .ty-book__head { display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; color: var(--white); }
-  .ty-book__eb { background: var(--white); color: var(--orange); border-radius: 999px; padding: 6px 18px; font-size: 15px; font-weight: 900; line-height: 1.5; }
-  .ty-book__ttl { font-size: 40px; font-weight: 900; line-height: 1.5; }
-  .ty-book__lead { font-size: 16px; font-weight: 500; color: #FFE3DB; }
-  .ty-book__cal { width: 100%; max-width: 1040px; background: var(--white); border-radius: 32px; padding: 24px; min-height: 640px; box-shadow: 0 20px 40px rgba(120, 30, 10, .2); }
-  .ty-book__cal #timerex_calendar { width: 100%; min-height: 600px; }
-  .ty-book .assure { color: var(--white); }
-
-  /* 特典 */
-  .ty-gifts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
-  .ty-gift { background: var(--white); border-radius: 32px; padding: 40px 40px 36px; display: flex; flex-direction: column; gap: 16px; position: relative; overflow: hidden; }
-  .ty-gift::after { content: ""; position: absolute; right: -60px; top: -60px; width: 180px; height: 180px; border-radius: 50%; background: var(--pink); }
-  .ty-gift__head { position: relative; z-index: 1; display: flex; align-items: center; gap: 16px; }
-  .ty-gift__no { font-family: var(--ff-num); font-size: 56px; color: var(--orange); line-height: 1; }
-  .ty-gift__tag { background: var(--pink); color: var(--orange-dark); border-radius: 999px; padding: 2px 12px; font-size: 12px; font-weight: 900; line-height: 1.7; }
-  .ty-gift__ttl { position: relative; z-index: 1; font-size: 26px; font-weight: 900; line-height: 1.5; }
-  .ty-gift__desc { font-size: 15px; color: var(--text-2); }
-  .ty-gift ul { list-style: none; margin: 4px 0 0; padding: 18px 0 0; border-top: 1px dashed var(--line-2); display: flex; flex-direction: column; gap: 10px; }
-  .ty-gift li { display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 700; line-height: 1.6; }
-  .ty-gift .check-ic { width: 22px; height: 22px; }
-  .ty-gift .check-ic svg { width: 13px; height: 13px; }
-
-  /* 動画 */
-  .ty-movies { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
-  .ty-movie { background: var(--brown); color: var(--white); border-radius: 32px; padding: 24px 24px 28px; display: flex; flex-direction: column; gap: 18px; }
-  .ty-movie .yt { border-radius: 20px; }
-  .ty-movie__ttl { font-size: 18px; font-weight: 900; line-height: 1.6; padding: 0 4px; }
-  .ty-movie__ttl span { display: block; font-size: 12px; font-weight: 700; color: var(--salmon); letter-spacing: 3px; }
-
-  .ty-end { padding: 104px 0 0; text-align: center; }
-  .ty-end p { font-size: 15px; color: var(--text-2); }
-  .site-footer .wrap { justify-content: center; }
-
-  @media (max-width: 1279px) {
-    .ty-hero__panel { grid-template-columns: minmax(0, 1fr) 320px; padding: 64px 48px; gap: 40px; }
-    .ty-title { font-size: 38px; }
-    .ty-book { padding: 56px 32px 40px; }
-  }
-  @media (max-width: 1023px) {
-    .ty-gifts, .ty-movies { grid-template-columns: 1fr; max-width: 640px; margin: 0 auto; width: 100%; }
-  }
-  @media (max-width: 767px) {
-    .ty-hero { padding-top: 24px; }
-    .ty-hero__panel { grid-template-columns: 1fr; border-radius: 28px; padding: 40px 20px 28px; gap: 28px; }
-    .ty-hero__panel::before { width: 300px; height: 300px; right: -120px; top: -120px; }
-    .ty-check { width: 60px; height: 60px; }
-    .ty-check svg { width: 30px; height: 30px; }
-    .ty-hero__copy { gap: 18px; }
-    .ty-eb { font-size: 18px; }
-    .ty-title { font-size: 27px; }
-    .ty-lead { font-size: 15px; }
-    .ty-hero .btn { width: 100%; font-size: 17px; padding: 14px 14px 14px 26px; }
-    .ty-hero__visual { height: auto; aspect-ratio: 5 / 4; margin: 0 10px; }
-    .ty-hero__arch { border-radius: 150px 150px 22px 22px; }
-    .ty-hero__bubble { left: -8px; bottom: 16px; font-size: 13px; padding: 10px 14px; }
-    .ty-sec { padding-top: 64px; }
-    .ty-sec .wrap { gap: 24px; }
-    .ty-book { border-radius: 28px; padding: 44px 10px 20px; gap: 22px; }
-    .ty-book__eb { font-size: 13px; padding: 4px 14px; }
-    .ty-book__ttl { font-size: 24px; }
-    .ty-book__lead { font-size: 13px; padding: 0 8px; }
-    .ty-book__cal { border-radius: 20px; padding: 8px; min-height: 560px; }
-    .ty-gifts { gap: 16px; }
-    .ty-gift { border-radius: 24px; padding: 28px 20px 24px; gap: 12px; }
-    .ty-gift__no { font-size: 44px; }
-    .ty-gift__ttl { font-size: 20px; }
-    .ty-gift__desc, .ty-gift li { font-size: 14px; }
-    .ty-movies { gap: 16px; }
-    .ty-movie { border-radius: 24px; padding: 14px 14px 20px; gap: 14px; }
-    .ty-movie__ttl { font-size: 16px; }
-    .ty-end { padding-top: 64px; }
-    .ty-end p { font-size: 13px; padding: 0 20px; }
-    .site-footer .wrap { padding-bottom: 40px; }
-  }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>お問い合わせ完了｜yoriaiSEO</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Zen+Old+Mincho:wght@400;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-ND9ZBPRL');</script>
+  <!-- End Google Tag Manager -->
+  <!-- Meta Pixel Code -->
+  <script>
+  !function(f,b,e,v,n,t,s)
+  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+  n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];
+  s.parentNode.insertBefore(t,s)}(window, document,'script',
+  'https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', '1526223189529092');
+  // ▼▼ 新広告アカウント（株式会社cominka_v2）のピクセルIDをここに追加 ▼▼
+  // 上のinitは旧アカウントのもの。新アカウントで資料請求をCVにするには
+  // 下の init と Lead の2行が必要です（index.html 側も同様）。
+  // fbq('init', '＜新ピクセルID＞');
+  fbq('track', 'PageView');
+  fbq('track', 'Lead');
+  // fbq('trackSingle', '＜新ピクセルID＞', 'Lead');
+  // ▲▲
+  </script>
+  <noscript><img height="1" width="1" style="display:none"
+  src="https://www.facebook.com/tr?id=1526223189529092&ev=PageView&noscript=1"
+  /></noscript>
+  <!-- End Meta Pixel Code -->
 </head>
 <body>
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-ND9ZBPRL"
+  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-</svg>
-
-<header class="site-header">
-  <div class="site-header__inner">
-    <span class="site-header__logo"><img src="images/logo-cominka.png" alt="Cominka" width="115" height="28"></span>
-  </div>
-</header>
-
-<main>
-
-<!-- ===== 1. ありがとう ===== -->
-<section class="ty-hero">
-  <div class="panel-wrap">
-    <div class="ty-hero__panel">
-      <div class="ty-hero__copy">
-        <div class="ty-check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-        <p class="ty-eb">Thank you.</p>
-        <h1 class="ty-title">無料相談のお申し込み、<br>ありがとうございます。</h1>
-        <p class="ty-lead">続けて、<b>オンライン相談（30分）の日時</b>を<br class="pc-only">下のカレンダーからお選びください。<br>貴社の「成果までの道筋」を、一緒に描きましょう。</p>
-        <a class="btn btn--sm" href="#booking">日時を選ぶ<span class="btn__arrow"><svg><use href="#i-arrow"/></svg></span></a>
-      </div>
-      <div class="ty-hero__visual">
-        <div class="ty-hero__arch"><img src="images/fv-team.jpg" alt="Cominkaの支援チーム" width="1000" height="1120"></div>
-        <p class="ty-hero__bubble"><span>Cominka 支援チーム</span>ご相談をお待ちしています！</p>
-      </div>
+  <!-- ===== ① 完了メッセージ ===== -->
+  <section class="thanks">
+    <div class="thanks__header">
+      <img src="assets/logo.png" alt="yoriai" class="thanks__logo">
+      <div class="thanks__check">&#10003;</div>
+      <h1 class="thanks__title">資料の送付を受け付けました</h1>
+      <p class="thanks__text">ご入力のメールアドレスに資料をお送りします。</p>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- ===== 2. 日程予約（TimeRex） ===== -->
-<section class="ty-sec" id="booking" aria-labelledby="book-ttl">
-  <div class="panel-wrap">
-    <div class="ty-book">
-      <div class="ty-book__head">
-        <p class="ty-book__eb">無料相談｜オンライン30分</p>
-        <h2 class="ty-book__ttl" id="book-ttl">ご都合のよい日時を<br class="sp-only">お選びください。</h2>
-        <p class="ty-book__lead">ご予約が確定すると、オンライン相談のご案内をお送りします。</p>
+  <!-- ===== ② ストーリーセクション ===== -->
+  <section class="tp-story">
+    <div class="tp-story__headline">
+      <p class="tp-story__headline-main"><em>費用対効果が合うSEO</em>を<br>より多くの企業に届けたい。</p>
+    </div>
+    <div class="tp-story__body">
+      <div class="tp-story__text">
+        <p class="tp-story__p1">SEOは成果が出るまでに時間もコストもかかる。だから多くの中小企業が手を出せなかった。</p>
+        <p class="tp-story__p2">私たちはSEO支援会社として何百社を支援する中で、月30万円で提供していたSEOノウハウを、月3万円で誰でも使えるツールにまとめました。</p>
+        <p class="tp-story__p3">30分のお打ち合わせ時間は<br>無駄にしませんので、<br>以下をご確認してみてください。</p>
       </div>
-      <div class="ty-book__cal">
-        <!-- Begin TimeRex Widget -->
-        <div id="timerex_calendar" data-url="https://timerex.net/s/jo.w_7800/2ae720e9"></div>
-        <script id="timerex_embed" src="https://asset.timerex.net/js/embed.js"></script>
-        <script type="text/javascript">
-          TimerexCalendar();
-        </script>
-        <!-- End TimeRex Widget -->
-      </div>
-      <p class="assure"><span>✓ 相談無料</span><span>✓ オンライン30分</span><span>✓ 無理な営業はいたしません</span></p>
-    </div>
-  </div>
-</section>
-
-<!-- ===== 3. 特典 ===== -->
-<section class="ty-sec" aria-labelledby="gift-ttl">
-  <div class="wrap">
-    <div class="sec-head">
-      <p class="eyebrow">ご相談の特典</p>
-      <h2 class="sec-title" id="gift-ttl">相談後に、この2つを<br class="sp-only"><span class="c-orange">無料</span>でお渡しします。</h2>
-    </div>
-    <div class="ty-gifts">
-      <article class="ty-gift">
-        <div class="ty-gift__head"><span class="ty-gift__no">01</span><span class="ty-gift__tag">特典1</span></div>
-        <h3 class="ty-gift__ttl">SEOシミュレーションレポート</h3>
-        <p class="ty-gift__desc">どのページを、どう直せばKPIに届くのか。優先順位と必要な数値まで具体的にまとめてお渡しします。</p>
-        <ul>
-          <li><span class="check-ic"><svg style="color:#fff"><use href="#i-check"/></svg></span>KPI達成に必要なPV・問い合わせ数</li>
-          <li><span class="check-ic"><svg style="color:#fff"><use href="#i-check"/></svg></span>改善すべきページと優先順位</li>
-        </ul>
-      </article>
-      <article class="ty-gift">
-        <div class="ty-gift__head"><span class="ty-gift__no">02</span><span class="ty-gift__tag">特典2</span></div>
-        <h3 class="ty-gift__ttl">AI検索（AIO）対策のアドバイス</h3>
-        <p class="ty-gift__desc">AIの回答に選ばれるために、今すぐ着手すべきことをお伝えします。</p>
-        <ul>
-          <li><span class="check-ic"><svg style="color:#fff"><use href="#i-check"/></svg></span>AI検索で選ばれるための土台づくり</li>
-          <li><span class="check-ic"><svg style="color:#fff"><use href="#i-check"/></svg></span>今すぐ着手すべき対策</li>
-        </ul>
-      </article>
-    </div>
-  </div>
-</section>
-
-<!-- ===== 4. Cominkaのことを、もう少し知る ===== -->
-<section class="ty-sec" aria-labelledby="more-ttl">
-  <div class="wrap">
-    <div class="sec-head">
-      <p class="eyebrow">ご相談までのあいだに</p>
-      <h2 class="sec-title" id="more-ttl">Cominkaのことを、<br class="sp-only">もう少し知る。</h2>
-    </div>
-    <div class="ty-movies">
-      <div class="ty-movie">
-        <button class="yt" type="button" data-yt="cWmCprKGoQs" aria-label="動画を再生">
-          <img src="https://i.ytimg.com/vi/cWmCprKGoQs/maxresdefault.jpg" alt="" loading="lazy">
-          <span class="yt__play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#fff"/></svg></span>
-        </button>
-        <p class="ty-movie__ttl"><span>MOVIE 01</span>代表・白木とメンバーが、支援の進め方をご紹介します。</p>
-      </div>
-      <div class="ty-movie">
-        <button class="yt" type="button" data-yt="uEFSxLlJ_K0" aria-label="動画を再生">
-          <img src="https://i.ytimg.com/vi/uEFSxLlJ_K0/maxresdefault.jpg" alt="" loading="lazy">
-          <span class="yt__play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#fff"/></svg></span>
-        </button>
-        <p class="ty-movie__ttl"><span>MOVIE 02</span>Cominkaの取り組みを、動画でご紹介します。</p>
+      <div class="tp-story__photo">
+        <img src="assets/ceo-photo.png" alt="代表取締役" class="tp-story__photo-img">
+        <span class="tp-story__photo-company">株式会社Cominka</span>
+        <span class="tp-story__photo-name">代表取締役</span>
+        <span class="tp-story__photo-fullname">白木 駿</span>
+        <span class="tp-story__photo-en">Shun Shiraki</span>
       </div>
     </div>
+  </section>
+
+  <!-- ===== ③ 限定特典セクション ===== -->
+  <section class="thanks2-offer">
+    <p class="thanks2-offer__lead">今だけ！打ち合わせ予約いただいた方</p>
+    <h2 class="thanks2-offer__title">限定特典</h2>
+    <p class="thanks2-offer__highlight-text"><span class="thanks2-offer__highlight">AI検索の診断レポート</span>を<br>無料プレゼント</p>
+
+    <div class="thanks2-offer__banner">
+      <img src="assets/cta-banner.png" alt="AI検索の診断レポート プレゼント中" class="thanks2-offer__banner-img">
+    </div>
+
+    <ul class="thanks2-offer__merits">
+      <li class="thanks2-offer__merit">
+        <span class="thanks2-offer__merit-icon">&#10003;</span>
+        <span>自社サイトのAI検索対応度がわかる</span>
+      </li>
+      <li class="thanks2-offer__merit">
+        <span class="thanks2-offer__merit-icon">&#10003;</span>
+        <span>競合と比較した改善ポイントが明確に</span>
+      </li>
+      <li class="thanks2-offer__merit">
+        <span class="thanks2-offer__merit-icon">&#10003;</span>
+        <span>30分の無料相談で具体的な打ち手がわかる</span>
+      </li>
+    </ul>
+  </section>
+
+  <!-- ===== ④ 動画セクション ===== -->
+  <section class="thanks2-demo">
+    <p class="thanks2-demo__sub">＼ 誰でも使える ／</p>
+    <h2 class="thanks2-demo__title">実際の使用感をご覧ください！</h2>
+
+    <p class="thanks2-demo__label">AIOに強い記事、競合に勝てる記事が<br><strong>最短1分で制作可能！</strong></p>
+    <div class="thanks2-demo__video">
+      <video playsinline muted autoplay loop>
+        <source src="assets/demo-writing.mp4" type="video/mp4">
+      </video>
+    </div>
+
+    <p class="thanks2-demo__label">競合分析も<br><strong>たった10秒で完了！</strong></p>
+    <div class="thanks2-demo__video">
+      <video playsinline muted autoplay loop>
+        <source src="assets/demo-competitor.mp4" type="video/mp4">
+      </video>
+    </div>
+  </section>
+
+  <!-- ===== ⑤ 課題チェック + 解決訴求 ===== -->
+  <section class="thanks2-checklist">
+    <h2 class="thanks2-checklist__title">これらに当てはまる方は<br>今！予約するのがおすすめです！</h2>
+
+    <ul class="thanks2-checklist__list">
+      <li>記事制作にかける時間がない</li>
+      <li>AI対策のノウハウがない</li>
+      <li>SEOの進め方が分からない</li>
+      <li>外注しており投資対効果が悪化</li>
+      <li>競合分析ができない</li>
+    </ul>
+
+    <div class="thanks2-checklist__arrow">
+      <svg width="40" height="24" viewBox="0 0 40 24" fill="none"><path d="M2 2L20 20L38 2" stroke="#229EBC" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+
+    <div class="thanks2-solution">
+      <div class="thanks2-solution__card">
+        <p class="thanks2-solution__sub">専門家じゃなくても</p>
+        <p class="thanks2-solution__price"><span class="thanks2-solution__num">3</span>万円から</p>
+        <p class="thanks2-solution__body">プロのSEO対策ができる</p>
+        <div class="thanks2-solution__logo">
+          <img src="assets/logo.png" alt="yoriaiSEO" class="thanks2-solution__logo-img">
+          <span class="thanks2-solution__logo-text">にお任せ</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ⑤ TimeRex カレンダー ===== -->
+  <section class="thanks2-booking">
+    <div class="thanks__calendar">
+      <!-- Begin TimeRex Widget -->
+      <div id="timerex_calendar" data-url="https://timerex.net/s/jo.w_7800/ad3a61e2"></div>
+      <script id="timerex_embed" src="https://asset.timerex.net/js/embed.js"></script>
+      <script type="text/javascript">
+        TimerexCalendar();
+      </script>
+      <!-- End TimeRex Widget -->
+    </div>
+  </section>
+
+  <!-- ===== Footer ===== -->
+  <footer class="footer">
+    <img src="assets/logo.png" alt="yoriai" class="footer__logo">
+    <p class="footer__copy">&copy; 2026 株式会社Cominka</p>
+  </footer>
+
+  <!-- ===== 追従CTA ===== -->
+  <div class="thanks2-sticky" id="thanks2-sticky">
+    <a href="#timerex_calendar" class="thanks2-sticky__btn">
+      <span class="thanks2-sticky__badge">10秒で簡単</span>
+      <span class="thanks2-sticky__sub">費用対効果が合うSEO、30分で体感</span>
+      <span class="thanks2-sticky__main">今すぐ日程調整をする</span>
+    </a>
   </div>
-</section>
 
-<div class="ty-end"><p>当日、お話しできることを楽しみにしております。</p></div>
+  <script>
+    // 追従CTA: カレンダー到達でフェードアウト
+    (function() {
+      var sticky = document.getElementById('thanks2-sticky');
+      var calendar = document.getElementById('timerex_calendar');
+      if (!sticky || !calendar) return;
+      var observer = new IntersectionObserver(function(entries) {
+        sticky.classList.toggle('is-hidden', entries[0].isIntersecting);
+      }, { threshold: 0 });
+      observer.observe(calendar);
+    })();
+  </script>
 
-</main>
-
-<footer class="site-footer">
-  <div class="wrap">
-    <span>© Cominka Inc.</span>
-  </div>
-</footer>
-
-<script>
-  /* YouTube：クリックでページ内再生（他ページへは遷移しません） */
-  document.querySelectorAll('[data-yt]').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      var f = document.createElement('iframe');
-      f.src = 'https://www.youtube-nocookie.com/embed/' + btn.getAttribute('data-yt') + '?autoplay=1&rel=0';
-      f.title = 'Cominka 紹介動画';
-      f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
-      f.allowFullscreen = true;
-      btn.innerHTML = ''; btn.appendChild(f); btn.style.cursor = 'default';
-    }, { once: true });
-  });
-</script>
 </body>
 </html>
