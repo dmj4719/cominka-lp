@@ -221,8 +221,8 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .ph small{font-size:11px;color:var(--mute);line-height:1.7}
 
 /* ---------- 02 logo marquee ---------- */
-.logos{background:var(--band);overflow:hidden;border-radius:28px 28px 0 0;margin-top:-28px;position:relative;z-index:2}
-.logos p{font-size:12px;font-weight:700;letter-spacing:.1em;color:var(--mute)}
+.logos{background:#444;overflow:hidden;border-radius:28px 28px 0 0;margin-top:-28px;position:relative;z-index:2}
+.logos p{font-size:12px;font-weight:700;letter-spacing:.1em;color:rgba(255,255,255,.7)}
 .marquee{margin-top:14px;position:relative;overflow:hidden;
   -webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);
   mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);
@@ -230,7 +230,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .marquee ul{display:flex;align-items:center;gap:10px;width:max-content;animation:slide 32s linear infinite}
 .marquee li{
   flex:0 0 auto;display:flex;align-items:center;justify-content:center;
-  width:104px;height:54px;padding:9px;border-radius:8px;background:#f0f0f0;
+  width:104px;height:54px;padding:9px;border-radius:0;background:none;
 }
 .marquee img{max-height:100%;max-width:100%;width:auto;object-fit:contain}
 @keyframes slide{to{transform:translateX(-50%)}}
@@ -482,7 +482,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <li><img src="assets/logos/ardem.png" alt="株式会社ARDEM" loading="lazy"></li>
         <li><img src="assets/logos/twinkleworld.png" alt="トゥインクルワールド株式会社" loading="lazy"></li>
         <li><img src="assets/logos/yamamoto.png" alt="株式会社山元紙包装社" loading="lazy"></li>
-        <li style="background:#333"><img src="assets/logos/myvision.png" alt="株式会社マイビジョン" loading="lazy"></li>
+        <li><img src="assets/logos/myvision.png" alt="株式会社マイビジョン" loading="lazy"></li>
         <li><img src="assets/logos/lih.png" alt="株式会社LIH" loading="lazy"></li>
         <li><img src="assets/logos/penseur.png" alt="株式会社Penseur" loading="lazy"></li>
         <li><img src="assets/logos/tsart.png" alt="ティーエスアート株式会社" loading="lazy"></li>
@@ -496,7 +496,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <li aria-hidden="true"><img src="assets/logos/ardem.png" alt="" loading="lazy"></li>
         <li aria-hidden="true"><img src="assets/logos/twinkleworld.png" alt="" loading="lazy"></li>
         <li aria-hidden="true"><img src="assets/logos/yamamoto.png" alt="" loading="lazy"></li>
-        <li aria-hidden="true" style="background:#333"><img src="assets/logos/myvision.png" alt="" loading="lazy"></li>
+        <li aria-hidden="true"><img src="assets/logos/myvision.png" alt="" loading="lazy"></li>
         <li aria-hidden="true"><img src="assets/logos/lih.png" alt="" loading="lazy"></li>
         <li aria-hidden="true"><img src="assets/logos/penseur.png" alt="" loading="lazy"></li>
         <li aria-hidden="true"><img src="assets/logos/tsart.png" alt="" loading="lazy"></li>
