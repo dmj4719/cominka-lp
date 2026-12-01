@@ -363,6 +363,26 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .why .stat b{font-size:clamp(21px,5.6vw,26px);font-weight:900;color:var(--green);letter-spacing:-.02em;line-height:1.3}
 .why .stat span{font-size:13px;font-weight:700;color:#1F5F47}
 
+/* 導入事例ミニカード（画像＋実績） */
+.case-mini{
+  margin:15px 0 0;border-radius:12px;overflow:hidden;
+  background:var(--green-tint);border:1px solid #CFE8DC;
+}
+.case-mini img{
+  display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;
+  background:#DCEDE4;
+}
+.case-mini figcaption{padding:13px 15px 14px}
+.cm-stat{margin-top:0;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.cm-stat b{font-size:clamp(18px,4.9vw,23px);font-weight:900;color:var(--green);letter-spacing:-.02em;line-height:1.3}
+.cm-stat span{font-size:12.5px;font-weight:700;color:#1F5F47}
+.why .cm-sub{margin-top:7px;font-size:clamp(12.5px,3.4vw,14px);font-weight:700;color:#1F5F47}
+.why .cm-sub b{font-weight:900;color:var(--green)}
+.why .cm-co{
+  margin-top:9px;padding-top:9px;border-top:1px solid #CFE8DC;
+  font-size:11px;line-height:1.6;color:var(--mute);
+}
+
 /* ---------- 07 bridge ---------- */
 .bridge{background:var(--navy);color:#fff}
 .bridge .wrap{display:flex;flex-direction:column;align-items:center;text-align:center}
@@ -758,8 +778,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <li><b>自社の資料やサイトの情報を反映</b>できます。サービス資料や参考ページを取り込んで、自社ならではの内容を加えられます</li>
           <li><b>公開前に事実関係を確認して編集</b>します。生成したまま出すのではなく、編集画面で仕上げてから公開します</li>
         </ul>
-        <p class="stat"><b>5時間 → 1.5時間</b><span>1記事の作成時間</span></p>
-        <p class="cite">株式会社マイビジョン様／月間クリック数 352回 → 656回（2025年1月→3月）</p>
+        <figure class="case-mini">
+          <img src="https://yori-ai.com/uploads/2026/01/50aaee2ecadda18df563bd541f81c492.webp" width="1600" height="900" alt="株式会社マイビジョン様 導入事例" loading="lazy">
+          <figcaption>
+            <p class="cm-stat"><b>5時間 → 1.5時間</b><span>1記事の作成時間</span></p>
+            <p class="cm-sub">月間クリック数 <b>352回 → 656回</b></p>
+            <p class="cm-co">株式会社マイビジョン様（2025年1月→3月）</p>
+          </figcaption>
+        </figure>
       </div>
     </div>
   </section>
