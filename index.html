@@ -1,1016 +1,547 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ja">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="robots" content="noindex, nofollow">
-  <title>yoriaiSEO｜検索流入を増やすSEO運用ツール</title>
-  <meta name="description" content="調査・キーワード選定から記事作成、既存ページの改善、効果測定まで。サイトのデータをもとに、今取り組むべきSEO施策が分かるSEO運用ツールです。">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
-  <!-- Google Tag Manager -->
-  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-  })(window,document,'script','dataLayer','GTM-ND9ZBPRL');</script>
-  <!-- End Google Tag Manager -->
-  <!-- Meta Pixel Code -->
-  <script>
-  !function(f,b,e,v,n,t,s)
-  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-  n.queue=[];t=b.createElement(e);t.async=!0;
-  t.src=v;s=b.getElementsByTagName(e)[0];
-  s.parentNode.insertBefore(t,s)}(window, document,'script',
-  'https://connect.facebook.net/en_US/fbevents.js');
-  fbq('init', '1526223189529092');
-  // ▼▼ 新広告アカウント（株式会社cominka_v2）のピクセルIDをここに追加 ▼▼
-  // 上の1526223189529092は旧アカウントのものです。新アカウントのキャンペーンを
-  // 資料請求で最適化するには、新ピクセルのinitとthanks.htmlのLead発火が必要です。
-  // fbq('init', '＜新ピクセルID＞');
-  // ▲▲ thanks.html にも同じ2行の追加が必要です ▲▲
-  fbq('track', 'PageView');
-  </script>
-  <noscript><img height="1" width="1" style="display:none"
-  src="https://www.facebook.com/tr?id=1526223189529092&ev=PageView&noscript=1" alt=""></noscript>
-  <!-- End Meta Pixel Code -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PSR8XLMT"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-NPBLCMM');</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="icon" href="https://ritera.bring-flower.com/images/favicon/favicon.ico" sizes="any">
+<link rel="icon" href="https://ritera.bring-flower.com/images/favicon/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" sizes="180x180" href="https://ritera.bring-flower.com/images/favicon/apple-touch-icon.png">
+<title>リテラ｜AI検索対策の成果が、プロンプトごとにすべて見える。</title>
+<meta name="description" content="9つのAIで「おすすめされているか」を毎日チェック。対策までできるSEO / LLMOツール「リテラ」。月8,100円から。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&amp;family=Shippori+Mincho+B1:wght@700;800&amp;display=swap">
 <style>
-/* ============================================================
-   yoriaiSEO LP改修版 / 2026.11.30
-   スマートフォン専用（SP 375px基準）。PC用ブレークポイントなし。
-   広い画面では max-width 560px の1カラムが中央に表示されます。
-
-   【追加素材】assets/ に6点追加（11/30の画面録画から作成）
-     demo-rank-guide.mp4    01 FV（競合比較→やることマップ→改善指示・12.9秒）
-     rank-guide.png         01 FV 動画のポスター画像
-     demo-site-audit.mp4    05 STEP01（URL入力→診断結果→課題一覧・11.2秒）
-     site-audit.png         05 STEP01 動画のポスター画像
-     demo-rank-detail.mp4   05 STEP02（改善指示の詳細・11.0秒）
-     rank-guide-detail.png  05 STEP02 動画のポスター画像
-
-   【動画】すべて playsinline muted autoplay loop。controls は出しません。
-   画面外では一時停止します（末尾のIntersectionObserver）。
-   FVのみ preload="auto"、他は画面手前200pxで読み込み開始。
-
-   プレースホルダは全て解消済み（.slot--todo は未使用）。
-
-   【未入手】1点のみ。.slot--todo が付いている箇所
-     05 STEP01 サイト診断結果の画面
-     差し替え後、class から slot--todo を外すと破線とラベルが消えます
-   ============================================================ */
-:root{
-  --ink:#333333;
-  --ink-2:#4A5159;
-  --mute:#6E7781;        /* 現行 #999999 はコントラスト2.85:1で基準未達のため変更 */
-  --line:#E8E8E8;
-  --blue:#0176D3;
-  --blue-d:#015FA8;
-  --blue-tint:#EAF4FB;
-  --blue-ink:#0F4C75;
-  --teal:#229EBC;
-  --teal-lt:#6FD3EE;
-  --teal-tint:#E8F6FA;
-  --teal-ink:#0F5C70;
-  --orange:#FF5722;
-  --orange-ink:#C2410C;
-  --orange-tint:#FFF1EC;
-  --green:#0F7B54;
-  --green-tint:#EAF7F1;
-  --navy:#0A1628;
-  --bg:#FFFFFF;
-  --bg-2:#F5F5F5;
-  --bg-3:#F8FAFC;
-  --band:#E8E8E8;
-  --fv:linear-gradient(160deg,#0F2B6E 0%,#1A3C8A 40%,#2450A8 100%);
-  --card:0 8px 32px rgba(0,0,0,.06);
-  --card-sm:0 4px 16px rgba(0,0,0,.04);
-  --cta-sh:0 8px 24px rgba(1,118,211,.25);
-  --r:16px;
-  --gut:20px;
-  --col:560px;
-}
-*,*::before,*::after{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
-body{
-  margin:0;background:var(--bg);color:var(--ink);
-  font-family:"Noto Sans JP",system-ui,-apple-system,"Hiragino Kaku Gothic ProN",sans-serif;
-  font-size:16px;line-height:1.8;-webkit-font-smoothing:antialiased;
-  overflow-x:hidden;
-}
-img,video{max-width:100%;display:block}
-a{color:var(--blue);text-decoration:none}
-a:hover{color:var(--blue-d)}
-h1,h2,h3{margin:0;font-weight:900;letter-spacing:-.01em;text-wrap:balance}
-p{margin:0}
-ul,ol{margin:0;padding:0;list-style:none}
-
-/* ---------- layout ---------- */
-.band{padding-block:52px}
-.band--tight{padding-block:30px}
-.wrap{
-  width:100%;max-width:var(--col);margin-inline:auto;
-  padding-left:max(var(--gut),env(safe-area-inset-left,0px));
-  padding-right:max(var(--gut),env(safe-area-inset-right,0px));
-}
-.eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:11px;font-weight:900;letter-spacing:.18em;color:var(--blue)}
-.eyebrow::before{content:"";width:20px;height:2px;border-radius:1px;background:currentColor;opacity:.65}
-
-/* ---------- 背景の装飾（控えめ・CSSのみ） ---------- */
-.fv,.sol,.bridge,.feat,.res{position:relative;isolation:isolate}
-.fv::before,.sol::before,.bridge::before,.feat::before,.res::before{
-  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
-}
-/* FV：右上と左の淡い光＋細かいドット */
-.fv::before{
-  background:
-    radial-gradient(620px 420px at 88% -8%, rgba(111,211,238,.32), transparent 62%),
-    radial-gradient(520px 400px at -12% 20%, rgba(34,158,188,.20), transparent 60%);
-}
-.fv::after{
-  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.55;
-  background-image:radial-gradient(circle, rgba(255,255,255,.16) 1px, transparent 1px);
-  background-size:22px 22px;
-  -webkit-mask-image:linear-gradient(180deg,#000,transparent 58%);
-  mask-image:linear-gradient(180deg,#000,transparent 58%);
-}
-/* 紺のセクション：右上から差す光 */
-.sol::before,.bridge::before{
-  background:radial-gradient(720px 480px at 92% -4%, rgba(34,158,188,.26), transparent 62%);
-}
-/* 淡色のセクション：ごく薄いドットグリッド */
-.feat::before,.res::before{
-  background-image:radial-gradient(circle, rgba(18,42,70,.07) 1px, transparent 1px);
-  background-size:20px 20px;
-}
-.lede{margin-top:12px;font-size:15px;color:var(--ink-2)}
-.center{text-align:center}
-.rule{width:44px;height:4px;border-radius:2px;background:var(--orange);margin:10px auto 0}
-
-/* ---------- buttons ---------- */
-.cta{
-  display:flex;align-items:center;justify-content:center;gap:8px;
-  min-height:60px;padding:14px 20px;border:0;border-radius:8px;
-  background:var(--blue);color:#fff;box-shadow:var(--cta-sh);
-  font-family:inherit;font-size:clamp(16px,4.3vw,19px);font-weight:900;line-height:1.4;
-  text-align:center;cursor:pointer;transition:background .18s,transform .18s;
-}
-.cta:hover{background:var(--blue-d);color:#fff;transform:translateY(-1px)}
-.cta[disabled]{opacity:.6;cursor:default;transform:none}
-.cta svg{flex-shrink:0}
-
-/* ---------- header ---------- */
-.hdr{
-  position:relative;z-index:40;
-  background:rgba(255,255,255,.95);backdrop-filter:blur(8px);
-  border-bottom:1px solid var(--line);
-}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:#fff;z-index:41}
-.hdr .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:11px}
-.hdr img{width:112px;height:auto}
-.hdr .cta{min-height:44px;padding:8px 15px;font-size:13px;box-shadow:none}
-
-/* ---------- 01 FV ---------- */
-.fv{background:var(--fv);color:#fff;padding-block:40px 0;overflow:hidden}
-.fv .badge{
-  display:inline-block;padding:6px 14px;border-radius:100px;
-  border:1px solid rgba(255,255,255,.34);background:rgba(255,255,255,.12);
-  font-size:12px;font-weight:700;letter-spacing:.08em;
-}
-.fv h1{margin-top:16px;font-size:clamp(31px,8.6vw,42px);line-height:1.34;color:#fff}
-/* 下線は背景グラデーションで描く。z-index:-1だと親の背景に隠れるため */
-.fv h1 .mk{
-  display:inline-block;
-  background:linear-gradient(transparent 74%,rgba(255,87,34,.9) 74%,rgba(255,87,34,.9) 90%,transparent 90%);
-}
-.fv p.sub{margin-top:16px;font-size:clamp(14px,3.8vw,16px);line-height:1.85;color:rgba(255,255,255,.9)}
-.fv .shot{margin-top:26px}
-.fv .awards{margin-top:22px;display:flex;justify-content:center;gap:10px;padding-bottom:54px}
-.fv .awards li{flex:1 1 0;min-width:0;max-width:92px}
-.fv .awards img{width:100%;height:auto}
-
-/* ---------- screen slot ---------- */
-.slot{
-  border-radius:12px 12px 0 0;overflow:hidden;
-  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.3);border-bottom:0;
-}
-.chrome{display:flex;align-items:center;gap:6px;padding:9px 12px;background:rgba(255,255,255,.14)}
-.chrome i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.42)}
-.chrome span{margin-left:6px;font-size:11px;font-weight:700;color:rgba(255,255,255,.85);font-style:normal}
-.slot video,.slot img{width:100%;height:auto}
-
-.shot-card{border-radius:12px;overflow:hidden;background:#fff;border:1px solid var(--line);box-shadow:var(--card-sm)}
-.shot-card .chrome{background:#F1F5F9}
-.shot-card .chrome i{background:#C3CCD5}
-.shot-card .chrome span{color:var(--ink-2)}
-
-/* 未入手素材のマーカー。差し替え後は class から slot--todo を外す */
-.slot--todo{position:relative;outline:2px dashed var(--orange);outline-offset:-2px}
-.slot--todo::after{
-  content:attr(data-todo);position:absolute;top:8px;right:8px;z-index:2;
-  padding:4px 9px;border-radius:5px;background:var(--orange);
-  font-size:10px;font-weight:900;color:#fff;letter-spacing:.02em;line-height:1.5;
-}
-.ph{
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;
-  min-height:188px;padding:24px 18px;text-align:center;background:#F1F5F9;
-}
-.ph b{font-size:13px;font-weight:900;color:#46535F}
-.ph small{font-size:11px;color:var(--mute);line-height:1.7}
-
-/* ---------- 02 logo marquee ---------- */
-.logos{background:#e8e8e8;overflow:hidden;border-radius:28px 28px 0 0;margin-top:-28px;position:relative;z-index:2}
-.logos p{font-size:12px;font-weight:700;letter-spacing:.1em;color:#999999}
-.marquee{margin-top:14px;position:relative;overflow:hidden;
-  -webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);
-  mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);
-}
-.marquee ul{display:flex;align-items:center;gap:10px;width:max-content;animation:slide 32s linear infinite}
-.marquee li{
-  flex:0 0 auto;display:flex;align-items:center;justify-content:center;
-  width:104px;height:54px;padding:9px;border-radius:0;background:none;
-}
-.marquee img{max-height:100%;max-width:100%;width:auto;object-fit:contain}
-@keyframes slide{to{transform:translateX(-50%)}}
-
-/* ---------- 03 pain ---------- */
-.pain h2{font-size:clamp(24px,6.6vw,30px);line-height:1.42}
-/* 吹き出し：小さい前置き＋大きく簡潔な強調 */
-.bubbles{margin-top:26px;display:grid;gap:17px}
-.bub{
-  position:relative;max-width:90%;padding:15px 18px;background:#fff;
-  border:1px solid rgba(0,0,0,.05);border-radius:18px;box-shadow:var(--card);
-}
-.bub--l{justify-self:start}
-.bub--r{justify-self:end}
-.bub::before,.bub::after{content:"";position:absolute;bottom:-12px;width:0;height:0;
-  border-left:11px solid transparent;border-right:11px solid transparent}
-.bub::before{border-top:13px solid rgba(0,0,0,.06)}
-.bub::after{bottom:-11px;border-top:12px solid #fff}
-.bub--l::before,.bub--l::after{left:30px}
-.bub--r::before,.bub--r::after{right:30px}
-.bub .s{display:block;font-size:13px;font-weight:700;line-height:1.6;color:var(--mute)}
-.bub strong{
-  display:block;margin-top:3px;font-size:clamp(20px,5.4vw,25px);font-weight:900;
-  line-height:1.44;letter-spacing:-.015em;color:var(--ink);
-}
-.pain-illust{
-  margin-top:10px;width:100%;height:auto;aspect-ratio:3/2;
-  object-fit:cover;object-position:center bottom;
-}
-
-/* ---------- 04 solution ---------- */
-.sol{background:var(--navy);color:#fff}
-.sol .eyebrow{color:var(--teal-lt)}
-.sol h2{margin-top:12px;font-size:clamp(22px,5.9vw,28px);line-height:1.5;color:#fff}
-.ba{margin-top:26px;display:grid;gap:14px}
-.ba-row{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:stretch}
-.ba-cell{padding:14px 11px;border-radius:12px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18)}
-.ba-cell.is-after{background:rgba(111,211,238,.12);border:2px solid var(--teal)}
-.ba-lb{font-size:10px;font-weight:900;letter-spacing:.14em;color:rgba(255,255,255,.62)}
-.is-after .ba-lb{color:var(--teal-lt)}
-.ba-vl{margin-top:8px;font-size:clamp(12px,3.25vw,14.5px);font-weight:700;line-height:1.6;letter-spacing:-.02em;color:rgba(255,255,255,.88)}
-.is-after .ba-vl{font-weight:900;color:#fff}
-.ba-ar{display:flex;align-items:center}
-/* 線画イラストは白地でないと紺背景に溶けるため、白いカードに乗せる */
-.sol .compare{margin-top:24px;display:grid;gap:11px;grid-template-columns:1fr 1fr}
-.sol .compare figure{margin:0}
-.sol .cimg{background:#fff;border-radius:14px;padding:9px;box-shadow:0 8px 28px rgba(0,0,0,.28)}
-.sol .cimg img{width:100%;height:auto;border-radius:8px}
-.sol .compare figcaption{
-  margin-top:9px;text-align:center;font-size:10px;font-weight:900;letter-spacing:.14em;
-  color:rgba(255,255,255,.62);
-}
-.sol .compare .is-after figcaption{color:var(--teal-lt)}
-
-/* ---------- 05 features ---------- */
-.feat{background:var(--bg-3)}
-.feat h2{margin-top:12px;font-size:clamp(22px,5.9vw,28px);line-height:1.5}
-.flow{margin-top:20px;display:grid;gap:8px;grid-template-columns:repeat(3,minmax(0,1fr))}
-.flow li{
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
-  min-height:62px;padding:8px 6px;text-align:center;
-  background:#fff;border:1px solid #D3E6EE;border-radius:10px;
-}
-.flow .n{font-size:10px;font-weight:900;letter-spacing:.06em;color:var(--teal)}
-.flow .t{font-size:clamp(11px,3vw,13px);font-weight:700;line-height:1.45}
-.steps{margin-top:24px;display:grid;gap:14px}
-.step{padding:18px;background:#fff;border:1px solid rgba(0,0,0,.04);border-radius:var(--r);box-shadow:var(--card)}
-.step-h{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.step-n{padding:3px 10px;border-radius:100px;background:var(--blue);font-size:10px;font-weight:900;letter-spacing:.08em;color:#fff}
-.step h3{font-size:clamp(17px,4.6vw,20px)}
-.step p{margin-top:10px;font-size:clamp(13px,3.6vw,15px);color:var(--ink-2)}
-.step .shot-card{margin-top:14px}
-.more{margin-top:26px;font-size:clamp(15px,4vw,17px);font-weight:900}
-.chips{margin-top:11px;display:flex;flex-wrap:wrap;gap:7px}
-.chips li{padding:7px 13px;border-radius:100px;background:var(--teal-tint);font-size:12px;font-weight:700;color:var(--teal-ink)}
-.feat .cta{margin-top:26px;width:100%}
-
-/* ---------- 06 how ---------- */
-.how .eyebrow{color:var(--teal)}
-.how h2{margin-top:12px;font-size:clamp(23px,6.2vw,29px);line-height:1.46}
-.how-steps{margin-top:22px;display:grid;gap:11px}
-.how-steps li{display:flex;gap:14px;padding:16px 15px;background:var(--bg-3);border:1px solid #E3EAF0;border-radius:14px}
-.how-steps .n{
-  flex-shrink:0;display:flex;align-items:center;justify-content:center;
-  width:30px;height:30px;border-radius:50%;background:var(--blue);
-  font-size:13px;font-weight:900;color:#fff;
-}
-.how-steps h3{font-size:clamp(15px,4.1vw,17px);line-height:1.5}
-.how-steps p{margin-top:7px;font-size:clamp(13px,3.5vw,14.5px);color:var(--ink-2)}
-.how .shot-card{margin-top:16px}
-.why{margin-top:20px;padding:19px 18px;background:#fff;border:2px solid var(--green);border-radius:var(--r);box-shadow:0 8px 32px rgba(15,123,84,.1)}
-.why-h{display:flex;align-items:center;gap:8px}
-.why h3{font-size:clamp(15px,4.1vw,18px);color:var(--green)}
-.why p{margin-top:11px;font-size:clamp(13px,3.6vw,15px);color:var(--ink-2)}
-.why .stat{margin-top:15px;padding:12px 15px;border-radius:10px;background:var(--green-tint);display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
-.why .stat b{font-size:clamp(21px,5.6vw,26px);font-weight:900;color:var(--green);letter-spacing:-.02em;line-height:1.3}
-.why .stat span{font-size:13px;font-weight:700;color:#1F5F47}
-
-/* ---------- 07 bridge ---------- */
-.bridge{background:var(--navy);color:#fff}
-.bridge .wrap{display:flex;flex-direction:column;align-items:center;text-align:center}
-.bridge .q{width:100%;padding:19px 17px;border-radius:14px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);text-align:left}
-.bridge .q b{display:block;font-size:10px;font-weight:900;letter-spacing:.14em;color:rgba(255,255,255,.58)}
-.bridge .q p{margin-top:9px;font-size:clamp(17px,4.6vw,21px);font-weight:900;line-height:1.6}
-.bridge .ar{margin-block:16px}
-.bridge .a{font-size:clamp(20px,5.3vw,25px);font-weight:900;line-height:1.62}
-.bridge .a em{font-style:normal;color:var(--teal-lt)}
-.bridge .pill{margin-top:22px;padding:11px 20px;border-radius:100px;background:var(--teal);font-size:clamp(13px,3.6vw,15px);font-weight:900}
-.bridge .d{font-size:clamp(13px,3.6vw,15px);line-height:1.92;color:rgba(255,255,255,.9);text-align:left}
-.bridge .d b{font-weight:900;color:#fff}
-
-/* ---------- 08 results ---------- */
-.res{background:var(--bg-2)}
-.res h2{margin-top:12px;font-size:clamp(23px,6.2vw,29px);line-height:1.46}
-.cases{
-  margin-top:24px;display:grid;gap:13px;
-  grid-auto-flow:column;grid-auto-columns:242px;
-  overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;
-  padding-bottom:12px;margin-inline:calc(var(--gut)*-1);padding-inline:var(--gut);
-}
-.cases li{
-  scroll-snap-align:start;background:#fff;border:1px solid rgba(0,0,0,.04);
-  border-radius:var(--r);box-shadow:var(--card);overflow:hidden;display:flex;flex-direction:column;
-}
-.cases img{width:100%;aspect-ratio:16/10;object-fit:cover;background:#f0f0f0}
-.cases .body{padding:14px;display:flex;flex-direction:column;gap:7px;flex-grow:1}
-.cases .tag{align-self:flex-start;padding:3px 9px;border-radius:4px;background:var(--blue-tint);font-size:10.5px;font-weight:900;color:var(--blue-ink)}
-.cases .stat{font-size:17px;font-weight:900;line-height:1.45;color:var(--orange-ink);letter-spacing:-.01em}
-.cases .cap{font-size:11.5px;line-height:1.65;color:var(--ink-2)}
-.cases .co{margin-top:auto;padding-top:4px;font-size:11.5px;font-weight:700;color:var(--mute)}
-.swipe{margin-top:4px;font-size:11.5px;font-weight:700;color:var(--mute)}
-.badges{margin-top:22px;display:grid;gap:10px;grid-template-columns:repeat(3,minmax(0,1fr))}
-.badges img{width:100%;height:auto;border-radius:10px;background:#f0f0f0;border:1px solid rgba(0,0,0,.08)}
-
-/* ---------- 09 faq ---------- */
-.faq{background:var(--bg-2);padding-top:0}
-.faq h2{font-size:clamp(21px,5.6vw,26px)}
-.qa{margin-top:22px;display:grid;gap:10px}
-.qa details{background:#fff;border:1px solid rgba(0,0,0,.05);border-radius:12px;box-shadow:var(--card-sm);overflow:hidden}
-.qa summary{
-  display:flex;align-items:flex-start;justify-content:space-between;gap:12px;
-  padding:15px;cursor:pointer;list-style:none;
-  font-size:clamp(13.5px,3.7vw,15px);font-weight:900;line-height:1.6;
-}
-.qa summary::-webkit-details-marker{display:none}
-.qa summary::after{content:"＋";flex-shrink:0;font-size:16px;font-weight:900;color:var(--blue);line-height:1.4}
-.qa details[open] summary::after{content:"−"}
-.qa .ans{margin:0 15px 15px;padding-top:13px;border-top:1px solid #EDEDED;font-size:clamp(13px,3.5vw,14.5px);line-height:1.85;color:var(--ink-2)}
-
-/* ---------- 10 CTA ---------- */
-.end{padding-bottom:calc(52px + 84px)}
-.end .tag{display:inline-block;padding:7px 15px;border-radius:100px;background:var(--blue-tint);font-size:12px;font-weight:900;letter-spacing:.06em;color:var(--blue-ink)}
-.end h2{margin-top:14px;font-size:clamp(22px,5.9vw,28px);line-height:1.52}
-.end .sub{margin-top:12px;font-size:clamp(14px,3.8vw,16px);font-weight:700;color:var(--ink-2)}
-.end .banner{margin-top:22px;border-radius:var(--r)}
-form{margin-top:26px;display:grid;gap:16px;text-align:left}
-.fld{display:grid;gap:7px}
-.fld > label,.fld > legend{font-size:13px;font-weight:700;color:var(--ink-2);padding:0}
-.req{margin-left:6px;padding:2px 6px;border-radius:3px;background:var(--orange-tint);font-size:10.5px;font-weight:900;color:var(--orange-ink)}
-.fld input,.fld select{
-  width:100%;min-height:52px;padding:0 13px;
-  border:1px solid #D3D9DF;border-radius:8px;background:#FCFDFE;
-  font-family:inherit;font-size:16px;color:var(--ink);
-}
-.fld input:focus,.fld select:focus{outline:2px solid var(--blue);outline-offset:1px;border-color:var(--blue)}
-fieldset{margin:0;padding:0;border:0;display:grid;gap:7px}
-.radios{display:flex;gap:10px}
-.radios label{
-  flex:1 1 0;min-width:0;display:flex;align-items:center;justify-content:center;gap:8px;
-  min-height:52px;padding:0 12px;border:1px solid #D3D9DF;border-radius:8px;background:#FCFDFE;
-  font-size:15px;font-weight:700;cursor:pointer;
-}
-.radios input{width:19px;height:19px;accent-color:var(--blue);margin:0}
-form .cta{margin-top:6px;width:100%}
-.priv{font-size:12px;line-height:1.75;color:var(--mute);text-align:center}
-
-/* ---------- sticky CTA（現行LPと同じ挙動：フォーム到達でフェードアウト） ---------- */
-.sticky{
-  position:fixed;left:0;right:0;bottom:0;z-index:50;
-  background:rgba(255,255,255,.96);backdrop-filter:blur(8px);
-  border-top:1px solid var(--line);
-  padding:10px max(var(--gut),env(safe-area-inset-left,0px));
-  padding-bottom:calc(10px + env(safe-area-inset-bottom,0px));
-  padding-right:max(var(--gut),env(safe-area-inset-right,0px));
-  transition:opacity .25s,transform .25s;
-}
-.sticky.is-hidden{opacity:0;transform:translateY(100%);pointer-events:none}
-.sticky .cta{max-width:var(--col);margin-inline:auto;min-height:56px;font-size:16px}
-
-/* ---------- footer ---------- */
-.ft{background:var(--navy);color:rgba(255,255,255,.72);padding-block:30px;font-size:12px;line-height:1.9}
-.ft .wrap{display:flex;flex-direction:column;gap:10px;align-items:flex-start}
-.ft img{width:104px;filter:brightness(0) invert(1);opacity:.9}
-.ft a{color:rgba(255,255,255,.82)}
-
-@media (prefers-reduced-motion:reduce){
-  *{transition:none!important;animation:none!important;scroll-behavior:auto!important}
-  .marquee ul{animation:none;flex-wrap:wrap;width:auto;justify-content:center}
-}
+body{margin:0;background:#FFFFFF}
+a{color:#17787A}a:hover{color:#0F5A5C}
+input:focus,select:focus{outline:2px solid #2C6BDB;outline-offset:1px}
+summary{list-style:none}summary::-webkit-details-marker{display:none}
+.faq-ic{transition:transform .2s ease}details[open] .faq-ic{transform:rotate(45deg)}
+details[open] summary{border-bottom:1px solid #DCE6E5}
 </style>
+<style>html{scroll-behavior:smooth}#form{scroll-margin-top:60px}</style>
 </head>
 <body>
-<!-- Google Tag Manager (noscript) -->
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-ND9ZBPRL"
-height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-<!-- End Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NPBLCMM" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<div style="width: 100%; max-width: 480px; margin: 0 auto; background: #FFFFFF; color: #14191C; font-family: 'Noto Sans JP', 'Hiragino Sans', 'Yu Gothic', sans-serif; font-size: 15px; line-height: 1.8; word-break: auto-phrase; text-wrap: pretty; overflow: hidden">
 
-<header class="hdr">
-  <div class="wrap">
-    <a href="#top" aria-label="yoriaiSEO"><img src="assets/logo.png" alt="yoriaiSEO" width="112" height="30"></a>
-    <a class="cta" href="#cta">資料を無料DL</a>
-  </div>
+<header style="position: sticky; top: 0; z-index: 20; height: 60px; padding: 0 16px 0 20px; display: flex; align-items: center; justify-content: space-between; background: rgba(255,255,255,0.92); backdrop-filter: blur(8px); border-bottom: 1px solid #E6EEED">
+<img src="img/logo.png" alt="BringRitera リテラ" style="display: block; height: 26px; width: auto">
+<a href="#form" style="height: 40px; padding: 0 18px; display: flex; align-items: center; border-radius: 999px; background: linear-gradient(100deg, #2C6BDB 0%, #7550E0 100%); color: #FFFFFF; font-size: 13px; font-weight: 700; text-decoration: none; letter-spacing: 0.04em">資料を見る</a>
 </header>
 
-<main id="top">
+<section style="position: relative; padding: 20px 20px 36px; background: linear-gradient(165deg, #FFFFFF 0%, #F3FAF9 38%, #EEF4F8 68%, #F1EEFB 100%); overflow: hidden">
+<div aria-hidden="true" style="position: absolute; right: -70px; top: 170px; width: 300px; height: 300px; border-radius: 50%; background: radial-gradient(circle, rgba(140, 214, 204, 0.55) 0%, rgba(140, 214, 204, 0) 70%); filter: blur(10px)"></div>
+<div aria-hidden="true" style="position: absolute; left: -110px; top: 600px; width: 340px; height: 340px; border-radius: 50%; background: radial-gradient(circle, rgba(190, 176, 245, 0.55) 0%, rgba(190, 176, 245, 0) 70%); filter: blur(10px)"></div>
+<div aria-hidden="true" style="position: absolute; right: -40px; top: -30px; width: 300px; height: 380px; background: linear-gradient(205deg, rgba(150, 215, 205, 0.6) 0%, rgba(150, 215, 205, 0.12) 70%, rgba(150, 215, 205, 0) 100%); clip-path: polygon(38% 0, 100% 0, 100% 100%, 0 52%)"></div>
+<div aria-hidden="true" style="position: absolute; right: -40px; top: -30px; width: 300px; height: 380px; background: linear-gradient(160deg, rgba(255, 255, 255, 0.7) 0%, rgba(255, 255, 255, 0) 60%); clip-path: polygon(62% 0, 100% 0, 100% 46%)"></div>
+<div aria-hidden="true" style="position: absolute; left: -30px; top: 40px; width: 210px; height: 280px; background: linear-gradient(150deg, rgba(205, 236, 231, 0.55) 0%, rgba(255, 255, 255, 0) 80%); clip-path: polygon(0 0, 100% 30%, 35% 100%, 0 78%)"></div>
+<div aria-hidden="true" style="position: absolute; left: -60px; top: 320px; width: 560px; height: 380px; background: linear-gradient(100deg, rgba(170, 222, 214, 0.05) 0%, rgba(170, 222, 214, 0.6) 48%, rgba(170, 222, 214, 0.15) 100%); clip-path: polygon(0 56%, 100% 0, 100% 30%, 0 88%)"></div>
+<div aria-hidden="true" style="position: absolute; left: -60px; top: 320px; width: 560px; height: 380px; background: rgba(255, 255, 255, 0.9); clip-path: polygon(0 87%, 100% 29%, 100% 30.2%, 0 88.2%)"></div>
+<div aria-hidden="true" style="position: absolute; left: -60px; top: 520px; width: 560px; height: 460px; background: linear-gradient(80deg, rgba(198, 186, 246, 0.12) 0%, rgba(198, 186, 246, 0.6) 58%, rgba(198, 186, 246, 0.2) 100%); clip-path: polygon(0 72%, 100% 14%, 100% 46%, 0 100%)"></div>
+<div aria-hidden="true" style="position: absolute; left: -60px; top: 520px; width: 560px; height: 460px; background: rgba(255, 255, 255, 0.85); clip-path: polygon(0 71%, 100% 13%, 100% 14.1%, 0 72.1%)"></div>
+<div aria-hidden="true" style="position: absolute; right: -30px; top: 780px; width: 260px; height: 300px; background: linear-gradient(30deg, rgba(170, 222, 214, 0) 0%, rgba(170, 222, 214, 0.45) 100%); clip-path: polygon(100% 0, 100% 100%, 20% 100%)"></div>
+<div style="position: relative; display: flex; flex-direction: column; gap: 16px">
+<h1 style="margin: 0; font-family: 'Shippori Mincho B1', 'Hiragino Mincho ProN', 'Yu Mincho', serif; font-weight: 800; font-size: 32px; line-height: 1.42; letter-spacing: -0.02em; color: #14191C">AI検索のおすすめに、<br><span style="display: inline-block; margin-top: 6px; padding: 2px 12px 6px; background: #1E6E73; color: #FFFFFF; font-size: 38px; line-height: 1.25">自社を載せる。</span></h1>
+<p style="margin: 0; font-size: 14px; font-weight: 500; line-height: 1.75; white-space: nowrap; color: #2A3336">9つのAIでの見え方を毎日計測し<br>施策まで実行する<strong style="font-weight: 900; color: #14191C; background: linear-gradient(transparent 62%, #C6E8E3 62%)">LLMO対策ツール「リテラ」</strong></p>
+<div style="display: flex; justify-content: center; margin: 4px 0 -8px">
+<span style="position: relative; padding: 7px 16px; border-radius: 999px; background: #14191C; color: #FFFFFF; font-size: 14px; font-weight: 900; line-height: 1.3; letter-spacing: 0.02em; white-space: nowrap; box-shadow: 0 8px 18px rgba(20, 25, 28, 0.18)">プロンプトごとに、<span style="color: #8FE0D4">すべて見える。</span><span aria-hidden="true" style="position: absolute; left: 50%; bottom: -6px; width: 12px; height: 12px; margin-left: -6px; background: #14191C; transform: rotate(45deg)"></span></span>
+</div>
+<div style="position: relative; width: 350px; max-width: 100%; height: 306px; margin: 6px auto 0">
+<div style="position: absolute; left: 50px; top: 0; width: 300px; height: 238px; border-radius: 14px; background: rgba(255,255,255,0.86); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.95); box-shadow: 0 24px 50px rgba(50, 80, 120, 0.18), 0 0 0 1px rgba(200, 214, 220, 0.5)">
+<div style="height: 32px; padding: 0 8px; display: flex; align-items: flex-end; gap: 4px; border-bottom: 1px solid #E3EAEC; background: #F6F8F9; border-radius: 14px 14px 0 0">
+<span style="height: 25px; padding: 0 9px; display: flex; align-items: center; gap: 5px; border-radius: 7px 7px 0 0; background: #FFFFFF; border: 1px solid #E3EAEC; border-bottom: 0; margin-bottom: -1px; font-size: 10.5px; font-weight: 700; line-height: 1; color: #14191C; white-space: nowrap"><span style="width: 6px; height: 6px; border-radius: 50%; background: #1E6E73"></span>おすすめのLLMOツールは？</span>
+<span style="height: 25px; padding: 0 8px; display: flex; align-items: center; font-size: 10.5px; line-height: 1; color: #6B777A; white-space: nowrap">LLMOツール 比較</span>
+<span aria-label="プロンプトを追加" style="height: 25px; padding: 0 4px; display: flex; align-items: center"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#6B777A" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></span>
+</div>
+<div style="position: absolute; left: 12px; top: 44px; right: 12px; display: flex; align-items: center; gap: 8px">
+<span style="flex: none; width: 26px; height: 26px; border-radius: 50%; background: #DCE3E6; display: flex; align-items: flex-end; justify-content: center; overflow: hidden">
+<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="4" fill="#AAB5BA"></circle><path d="M4 22c1-4.5 4.5-7 8-7s7 2.5 8 7" fill="#AAB5BA"></path></svg>
+</span>
+<span style="padding: 6px 12px; border-radius: 10px; background: #F1F4F6; font-size: 12px; line-height: 1.5; color: #14191C">おすすめのLLMOツールは？</span>
+</div>
+<div style="position: absolute; left: 12px; top: 92px; right: 12px; display: flex; align-items: flex-start; gap: 8px">
+<span style="flex: none; width: 26px; height: 26px; border-radius: 50%; background: #FFFFFF; border: 1px solid #D5E7E5; display: flex; align-items: center; justify-content: center">
+<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c.6 4.6 2.4 7.4 10 10-7.6 2.6-9.4 5.4-10 10-.6-4.6-2.4-7.4-10-10 7.6-2.6 9.4-5.4 10-10z" fill="#3E9CB0"></path></svg>
+</span>
+<div style="flex: 1; height: 126px; padding: 8px; box-sizing: border-box; border-radius: 10px; border: 1px solid #E3EAEC; background: #FFFFFF; display: flex; flex-direction: column; gap: 4px">
+<span style="height: 18px; padding-left: 2px; font-size: 12px; line-height: 18px; color: #14191C">おすすめは次の3つです。</span>
+<div style="height: 28px; padding: 0 6px; box-sizing: border-box; border-radius: 6px; background: #E3F3F0; border: 1px solid #A7D6CF; display: flex; align-items: center; gap: 7px">
+<span style="flex: none; width: 18px; height: 18px; border-radius: 50%; background: #1E6E73; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 700; line-height: 1">1</span>
+<span style="flex: 1; font-size: 12.5px; font-weight: 700; line-height: 1.3; color: #14191C">自社サービス</span>
+<span style="flex: none; padding: 0 4px; border-radius: 3px; background: #FFFFFF; color: #17787A; font-size: 11px; font-weight: 700; line-height: 1.5">[1]</span>
+</div>
+<div style="height: 28px; padding: 0 6px; box-sizing: border-box; display: flex; align-items: center; gap: 7px">
+<span style="flex: none; width: 18px; height: 18px; border-radius: 50%; background: #E6EAEB; color: #4F5D60; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 700; line-height: 1">2</span>
+<span style="font-size: 12px; line-height: 1.3; color: #4F5D60">A社のツール</span>
+</div>
+<div style="height: 28px; padding: 0 6px; box-sizing: border-box; display: flex; align-items: center; gap: 7px">
+<span style="flex: none; width: 18px; height: 18px; border-radius: 50%; background: #E6EAEB; color: #4F5D60; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 700; line-height: 1">3</span>
+<span style="font-size: 12px; line-height: 1.3; color: #4F5D60">B社のツール</span>
+</div>
+</div>
+</div>
+</div>
+<svg width="350" height="306" viewBox="0 0 350 306" aria-hidden="true" style="position: absolute; left: 0; top: 0; pointer-events: none"><path d="M311.6 146 C311.6 205, 264 262, 214 262" fill="none" stroke="#1E6E73" stroke-width="1.6"></path><circle cx="214" cy="262" r="4" fill="#1E6E73"></circle></svg>
+<div style="position: absolute; left: 0; top: 226px; width: 212px; padding: 12px 12px 12px 14px; box-sizing: border-box; border-radius: 12px; background: #FFFFFF; border: 1px solid #CFE6E3; box-shadow: 0 14px 30px rgba(30, 110, 115, 0.16); display: flex; align-items: center; gap: 10px">
+<div style="flex: 1; display: flex; flex-direction: column; gap: 4px">
+<div style="display: flex; align-items: center; gap: 6px; font-size: 11px; color: #4F5D60; line-height: 1.3">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#4F5D60" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"></path><path d="M14 3v5h5M9 13h6M9 17h6"></path></svg>
+<span>引用元</span>
+</div>
+<span style="font-size: 14px; font-weight: 700; line-height: 1.4; color: #14191C">自社サイト</span>
+<span style="font-size: 12px; line-height: 1.3; color: #17787A">https://example.com/</span>
+</div>
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#4F5D60" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
+</div>
+</div>
+<div style="padding: 12px 14px; border-radius: 12px; background: rgba(255,255,255,0.92); border: 1px solid #DDE6E6; box-shadow: 0 8px 22px rgba(40, 70, 90, 0.08); display: flex; align-items: center; justify-content: space-between; gap: 8px">
+<span style="display: flex; flex-direction: column; gap: 0; font-size: 11px; line-height: 1.4; color: #4F5D60">LLMOコンサル<span style="position: relative; font-family: 'Shippori Mincho B1', 'Hiragino Mincho ProN', 'Yu Mincho', serif; font-weight: 800; font-size: 16px; white-space: nowrap">月30万円〜<span aria-hidden="true" style="position: absolute; left: -2px; right: -2px; top: 52%; height: 2px; background: #E0525A; transform: rotate(-8deg)"></span></span></span>
+<svg width="20" height="14" viewBox="0 0 22 14" fill="none" stroke="#14191C" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M1 7h19M14 1l6 6-6 6"></path></svg>
+<span style="display: flex; flex-direction: column; align-items: flex-end; font-size: 11px; font-weight: 700; line-height: 1.4; color: #17787A">リテラなら<span style="font-family: 'Shippori Mincho B1', 'Hiragino Mincho ProN', 'Yu Mincho', serif; font-weight: 800; color: #14191C; line-height: 1.1; white-space: nowrap"><span style="font-size: 17px">月</span><span style="font-size: 28px">8,100</span><span style="font-size: 15px">円から</span></span></span>
+</div>
+<div style="display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 12px; line-height: 1.4; color: #3F4A4D; white-space: nowrap">
+<span>ITreview口コミNo.1</span>
+<span aria-hidden="true" style="width: 1px; height: 12px; background: #B9C5C6"></span>
+<span>継続率<span style="color: #17787A; font-weight: 700">96%</span></span>
+<span aria-hidden="true" style="width: 1px; height: 12px; background: #B9C5C6"></span>
+<span>関連技術 特許取得済</span>
+</div>
+<a href="#form" style="position: relative; display: block; margin-top: 14px; text-decoration: none; color: #FFFFFF">
+<span style="position: absolute; top: -15px; left: 0; right: 0; z-index: 1; display: flex; justify-content: center"><span style="padding: 6px 16px; border-radius: 10px; background: #FFFFFF; border: 2px solid #3E4FCB; box-shadow: 0 6px 14px rgba(40, 50, 140, 0.18); color: #1C2766; font-size: 13px; font-weight: 900; line-height: 1.3; letter-spacing: 0.02em; white-space: nowrap">サービス資料＋LLMO完全攻略マニュアル</span></span>
+<span style="min-height: 78px; padding: 24px 18px 12px; box-sizing: border-box; border-radius: 999px; background: linear-gradient(100deg, #2C6BDB 0%, #7550E0 100%); box-shadow: 0 14px 28px rgba(70, 90, 220, 0.32); display: flex; align-items: center; justify-content: center; gap: 14px">
+<span style="font-size: 22px; font-weight: 900; line-height: 1.3; letter-spacing: 0.04em">無料で資料を見る</span>
+<span style="flex: none; width: 34px; height: 34px; border-radius: 50%; background: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3E4FCB" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span>
+</span>
+</a>
+</div>
+</section>
 
-  <!-- ============ 01 FIRST VIEW ============ -->
-  <section class="fv">
-    <div class="wrap">
-      <p class="badge">SEO運用ツール</p>
-      <h1><span class="mk">検索流入</span>を、<br>増やし続ける。</h1>
-      <p class="sub">調査・キーワード選定から記事作成、既存ページの改善、効果測定まで。サイトのデータをもとに、今取り組むべきSEO施策が分かります。</p>
-      <div class="slot shot">
-        <div class="chrome"><i></i><i></i><i></i><span>順位改善の指示書</span></div>
-        <video src="assets/demo-rank-guide.mp4" poster="assets/rank-guide.png"
-               playsinline muted autoplay loop preload="auto"
-               aria-label="競合上位との比較から、改善項目が並ぶまでの操作デモ"></video>
-      </div>
+<section style="position: relative; padding: 72px 20px 64px; background: linear-gradient(180deg, #FFFFFF 0%, #F2F6F6 100%); overflow: hidden; display: flex; flex-direction: column; gap: 30px">
+<span aria-hidden="true" style="position: absolute; right: -18px; top: 120px; font-family: 'Shippori Mincho B1', 'Hiragino Mincho ProN', serif; font-weight: 800; font-size: 220px; line-height: 1; color: rgba(30, 110, 115, 0.06)">?</span>
+<h2 style="position: relative; margin: 0; text-align: center; font-family: 'Shippori Mincho B1', 'Hiragino Mincho ProN', serif; font-weight: 800; font-size: 26px; line-height: 1.5; color: #14191C"><span style="display: block; font-size: 18px; color: #17787A; letter-spacing: 0.06em">AIO・LLMO</span>こんなお悩みありませんか？</h2>
+<div style="position: relative; display: flex; flex-direction: column; gap: 16px">
+<div style="position: relative; align-self: flex-start; width: 88%; padding: 16px 16px 16px 14px; box-sizing: border-box; border-radius: 16px; background: #FFFFFF; border: 1px solid #E1E9E8; box-shadow: 0 10px 24px rgba(30, 70, 80, 0.08); display: flex; align-items: center; gap: 12px">
+<span style="flex: none; width: 36px; height: 36px; border-radius: 50%; background: #E6F3F1; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1E6E73" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M9.2 9a3 3 0 1 1 4.3 2.7c-.9.4-1.5 1.2-1.5 2.2V15M12 18.5v.01"></path></svg></span>
+<p style="margin: 0; text-align: left; font-size: 15px; font-weight: 700; line-height: 1.5; color: #14191C">AI検索での<br><span style="white-space: nowrap; font-size: 21px; font-weight: 900; color: #1E6E73">成果を追えていない</span></p>
+</div>
+<div style="position: relative; align-self: flex-end; width: 88%; padding: 16px 16px 16px 14px; box-sizing: border-box; border-radius: 16px; background: #FFFFFF; border: 1px solid #E1E9E8; box-shadow: 0 10px 24px rgba(30, 70, 80, 0.08); display: flex; align-items: center; gap: 12px">
+<span style="flex: none; width: 36px; height: 36px; border-radius: 50%; background: #E6F3F1; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1E6E73" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M9.2 9a3 3 0 1 1 4.3 2.7c-.9.4-1.5 1.2-1.5 2.2V15M12 18.5v.01"></path></svg></span>
+<p style="margin: 0; text-align: left; font-size: 15px; font-weight: 700; line-height: 1.5; color: #14191C"><span style="white-space: nowrap; font-size: 21px; font-weight: 900; color: #1E6E73">どのプロンプトで</span><br>AIに出るか分からない</p>
+</div>
+<div style="position: relative; align-self: flex-start; width: 88%; padding: 16px 16px 16px 14px; box-sizing: border-box; border-radius: 16px; background: #FFFFFF; border: 1px solid #E1E9E8; box-shadow: 0 10px 24px rgba(30, 70, 80, 0.08); display: flex; align-items: center; gap: 12px">
+<span style="flex: none; width: 36px; height: 36px; border-radius: 50%; background: #E6F3F1; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1E6E73" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M9.2 9a3 3 0 1 1 4.3 2.7c-.9.4-1.5 1.2-1.5 2.2V15M12 18.5v.01"></path></svg></span>
+<p style="margin: 0; text-align: left; font-size: 15px; font-weight: 700; line-height: 1.5; color: #14191C">どこで<span style="white-space: nowrap; font-size: 21px; font-weight: 900; color: #1E6E73">競合に負けているか</span><br>分からない</p>
+</div>
+</div>
+</section>
 
-      <ul class="awards">
-        <li><img src="assets/award-good-service.png" alt="BOXIL SaaS AWARD Good Service" loading="lazy"></li>
-        <li><img src="assets/award-sales-no1.png" alt="営業担当の印象No.1" loading="lazy"></li>
-        <li><img src="assets/award-price-no1.png" alt="料金の妥当性No.1" loading="lazy"></li>
-        <li><img src="assets/award-setup-no1.png" alt="初期設定の容易さNo.1" loading="lazy"></li>
-      </ul>
-    </div>
-  </section>
+<section style="padding: 0 20px 88px; background: #FFFFFF; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 56px">
+<svg width="44" height="26" viewBox="0 0 44 26" aria-hidden="true"><path d="M0 0H44L22 26Z" fill="#1E6E73"></path></svg>
+<p style="margin: 0; font-family: 'Noto Sans JP', 'Hiragino Sans', sans-serif; font-weight: 900; font-size: 40px; line-height: 1.5; letter-spacing: 0.02em; color: #14191C">AI対策の前に<br>まずは<br><span style="white-space: nowrap; font-size: 52px; line-height: 1.4; color: #1E6E73">「見える化」</span><br>から</p>
+<p style="margin: 0; font-family: 'Noto Sans JP', 'Hiragino Sans', sans-serif; font-weight: 900; font-size: 26px; line-height: 1.65; letter-spacing: 0.02em; color: #14191C">見えていないまま<br>対策しても、<br><span style="white-space: nowrap">効いたのかどうかすら</span><br>分かりません。</p>
+</section>
 
-  <!-- ============ 02 LOGOS ============ -->
-  <section class="band band--tight logos">
-    <div class="wrap center"><p>導入企業様（一部）</p></div>
-    <div class="marquee" aria-label="導入企業ロゴ">
-      <ul>
-        <li><img src="assets/logos/hanamaru.png" alt="株式会社はなまる" loading="lazy"></li>
-        <li><img src="assets/logos/artclick.png" alt="株式会社アートクリック" loading="lazy"></li>
-        <li><img src="assets/logos/astechno.png" alt="株式会社エーステクノ" loading="lazy"></li>
-        <li><img src="assets/logos/class.png" alt="株式会社クラス" loading="lazy"></li>
-        <li><img src="assets/logos/ikehiko.png" alt="株式会社イケヒコ・コーポレーション" loading="lazy"></li>
-        <li><img src="assets/logos/ardem.png" alt="株式会社ARDEM" loading="lazy"></li>
-        <li><img src="assets/logos/twinkleworld.png" alt="トゥインクルワールド株式会社" loading="lazy"></li>
-        <li><img src="assets/logos/yamamoto.png" alt="株式会社山元紙包装社" loading="lazy"></li>
-        <li><img src="assets/logos/myvision.png" alt="株式会社マイビジョン" loading="lazy"></li>
-        <li><img src="assets/logos/lih.png" alt="株式会社LIH" loading="lazy"></li>
-        <li><img src="assets/logos/penseur.png" alt="株式会社Penseur" loading="lazy"></li>
-        <li><img src="assets/logos/tsart.png" alt="ティーエスアート株式会社" loading="lazy"></li>
-        <li><img src="assets/logos/cuore-home.png" alt="クオレ・ホーム株式会社" loading="lazy"></li>
-        <!-- アニメーションを途切れさせないための複製（altなし） -->
-        <li aria-hidden="true"><img src="assets/logos/hanamaru.png" alt="" loading="lazy"></li>
-        <li aria-hidden="true"><img src="assets/logos/artclick.png" alt="" loading="lazy"></li>
-        <li aria-hidden="true"><img src="assets/logos/astechno.png" alt="" loading="lazy"></li>
-        <li aria-hidden="true"><img src="assets/logos/class.png" alt="" loading="lazy"></li>
-        <li aria-hidden="true"><img src="assets/logos/ikehiko.png" alt="" loading="lazy"></li>
-        <li aria-hidden="true"><img src="assets/logos/ardem.png" alt="" loading="lazy"></li>
-        <li aria-hidden="true"><img src="assets/logos/twinkleworld.png" alt="" loading="lazy"></li>
-        <li aria-hidden="true"><img src="assets/logos/yamamoto.png" alt="" loading="lazy"></li>
-        <li aria-hidden="true"><img src="assets/logos/myvision.png" alt="" loading="lazy"></li>
-        <li aria-hidden="true"><img src="assets/logos/lih.png" alt="" loading="lazy"></li>
-        <li aria-hidden="true"><img src="assets/logos/penseur.png" alt="" loading="lazy"></li>
-        <li aria-hidden="true"><img src="assets/logos/tsart.png" alt="" loading="lazy"></li>
-        <li aria-hidden="true"><img src="assets/logos/cuore-home.png" alt="" loading="lazy"></li>
-      </ul>
-    </div>
-  </section>
-
-  <!-- ============ 03 PAIN ============ -->
-  <section class="band pain">
-    <div class="wrap">
-      <h2 class="center">こんなお悩み<br>ありませんか？</h2>
-      <div class="rule"></div>
-      <ul class="bubbles">
-        <li class="bub bub--l"><p><span class="s">SEOをやりたいが</span><strong>何から始める？</strong></p></li>
-        <li class="bub bub--r"><p><span class="s">自社サイトから</span><strong>集客を増やしたい</strong></p></li>
-        <li class="bub bub--l"><p><span class="s">どのページを</span><strong>直せばいい？</strong></p></li>
-        <li class="bub bub--r"><p><span class="s">記事を増やしても</span><strong>順位が上がらない</strong></p></li>
-      </ul>
-      <img class="pain-illust" src="assets/pain-illust.png" alt="" width="1254" height="1254" loading="lazy">
-    </div>
-  </section>
-
-  <!-- ============ 04 SOLUTION ============ -->
-  <section class="band sol">
-    <div class="wrap">
-      <p class="eyebrow">SOLUTION</p>
-      <h2>yoriaiSEO なら<br>今取り組むべき施策が分かる</h2>
-
-      <div class="ba">
-        <div class="ba-row">
-          <div class="ba-cell">
-            <p class="ba-lb">BEFORE</p>
-            <p class="ba-vl">何から<br>始めるか迷う</p>
-          </div>
-          <div class="ba-ar" aria-hidden="true">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6FD3EE" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
-          </div>
-          <div class="ba-cell is-after">
-            <p class="ba-lb">AFTER</p>
-            <p class="ba-vl">サイトのデータから<br>取り組む施策が出る</p>
-          </div>
-        </div>
-        <div class="ba-row">
-          <div class="ba-cell">
-            <p class="ba-lb">BEFORE</p>
-            <p class="ba-vl">対策は外部に<br>頼るしかない</p>
-          </div>
-          <div class="ba-ar" aria-hidden="true">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6FD3EE" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
-          </div>
-          <div class="ba-cell is-after">
-            <p class="ba-lb">AFTER</p>
-            <p class="ba-vl">具体的な対策まで<br>自社で進められる</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="compare">
-        <figure>
-          <div class="cimg"><img src="assets/compare-before.png" alt="資料と数字に追われ、何から手をつけるか決まっていない様子" loading="lazy"></div>
-          <figcaption>BEFORE</figcaption>
-        </figure>
-        <figure class="is-after">
-          <div class="cimg"><img src="assets/compare-after.png" alt="やることが定まり、一人で進められている様子" loading="lazy"></div>
-          <figcaption>AFTER</figcaption>
-        </figure>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ 05 FEATURES ============ -->
-  <section class="band feat">
-    <div class="wrap">
-      <p class="eyebrow">FEATURES</p>
-      <h2>調査から記事作成、改善、<br>効果測定まで一貫</h2>
-      <p class="lede">SEOで何をすべきかが分かり、具体的な対策まで自社で進められます。</p>
-
-      <ol class="flow">
-        <li><span class="n">01</span><span class="t">競合分析</span></li>
-        <li><span class="n">02</span><span class="t">キーワード選定</span></li>
-        <li><span class="n">03</span><span class="t">サイト診断</span></li>
-        <li><span class="n">04</span><span class="t">記事作成</span></li>
-        <li><span class="n">05</span><span class="t">既存ページ改善</span></li>
-        <li><span class="n">06</span><span class="t">効果測定</span></li>
-      </ol>
-
-      <div class="steps">
-        <article class="step">
-          <div class="step-h"><span class="step-n">STEP 01</span><h3>サイト診断</h3></div>
-          <p>サイト全体から改善箇所を洗い出し。記事だけでなくサービスページ・料金ページまで対象です。</p>
-          <div class="shot-card">
-            <div class="chrome"><i></i><i></i><i></i><span>サイト診断</span></div>
-            <video src="assets/demo-site-audit.mp4" poster="assets/site-audit.png"
-                   playsinline muted autoplay loop preload="none"
-                   aria-label="URLを入力して診断を実行し、未解決の課題と一覧が表示されるまでの操作デモ"></video>
-          </div>
-        </article>
-
-        <article class="step">
-          <div class="step-h"><span class="step-n">STEP 02</span><h3>順位改善</h3></div>
-          <p>上位表示を狙うキーワードと対象ページをもとに競合サイトを分析し、具体的な改善箇所や修正内容を指示書として提示します。</p>
-          <div class="shot-card">
-            <div class="chrome"><i></i><i></i><i></i><span>順位改善の指示書</span></div>
-            <video src="assets/demo-rank-detail.mp4" poster="assets/rank-guide-detail.png"
-                   playsinline muted autoplay loop preload="none"
-                   aria-label="改善指示の詳細。場所・完成イメージ・貼り付け用の文が並ぶ"></video>
-          </div>
-        </article>
-
-        <article class="step">
-          <div class="step-h"><span class="step-n">STEP 03</span><h3>順位計測</h3></div>
-          <p>登録したキーワードの検索順位を毎日自動で計測。順位の変動を確認できます。</p>
-          <div class="shot-card">
-            <div class="chrome"><i></i><i></i><i></i><span>順位計測</span></div>
-            <img src="assets/feature-03.png" alt="順位計測の管理画面" loading="lazy">
-          </div>
-        </article>
-
-        <article class="step">
-          <div class="step-h"><span class="step-n">STEP 04</span><h3>競合分析</h3></div>
-          <p>上位表示されている競合ページを分析し、狙えるキーワードと推定アクセス数を可視化します。</p>
-          <div class="shot-card">
-            <div class="chrome"><i></i><i></i><i></i><span>競合調査</span></div>
-            <video src="assets/demo-competitor.mp4" poster="assets/screen-competitor.png" playsinline muted autoplay loop preload="none" aria-label="競合分析の操作デモ"></video>
-          </div>
-        </article>
-      </div>
-
-      <p class="more">他にもこんな機能が！</p>
-      <ul class="chips">
-        <li>AIライティング</li>
-        <li>キーワード調査</li>
-        <li>競合調査</li>
-        <li>被リンク調査</li>
-        <li>旧ページ診断</li>
-        <li>リアルタイム順位</li>
-        <li>yoriaiエージェント</li>
-      </ul>
-
-      <a class="cta" href="#cta">
-        3分でわかる資料を無料DL
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
-      </a>
-    </div>
-  </section>
-
-  <!-- ============ 06 HOW IT WORKS ============ -->
-  <section class="band how">
-    <div class="wrap">
-      <p class="eyebrow">HOW IT WORKS</p>
-      <h2>記事は、どうやって<br>できるのか</h2>
-      <p class="lede">ゼロから書かせるのではなく、競合上位ページの分析結果をもとに構成を組みます。</p>
-
-      <ol class="how-steps">
-        <li>
-          <span class="n">01</span>
-          <div>
-            <h3>サイトを登録する</h3>
-            <p>自社サイトを登録すると、事業内容がAIのコンテキストになります。記事ごとに説明する必要はありません。</p>
-          </div>
-        </li>
-        <li>
-          <span class="n">02</span>
-          <div>
-            <h3>狙うキーワードを決める</h3>
-            <p>競合分析が、上位を取れそうなキーワードを提示。どれを狙うか選ぶだけです。</p>
-          </div>
-        </li>
-        <li>
-          <span class="n">03</span>
-          <div>
-            <h3>競合上位を分析して構成を作る</h3>
-            <p>上位表示されているページを分析し、検索意図に沿った見出し構成を設計します。</p>
-          </div>
-        </li>
-        <li>
-          <span class="n">04</span>
-          <div>
-            <h3>本文を生成して、公開する</h3>
-            <p>構成に沿ってAIが本文を作成（最短1分）。生成した記事はコピー、またはHTML形式で出力して、自社のCMSで公開いただけます。</p>
-          </div>
-        </li>
-      </ol>
-
-      <div class="shot-card">
-        <div class="chrome"><i></i><i></i><i></i><span>記事の編集画面</span></div>
-        <img src="assets/feature-02.png" alt="記事の編集画面。AIが構成と本文を生成する" loading="lazy">
-      </div>
-
-      <div class="shot-card">
-        <div class="chrome"><i></i><i></i><i></i><span>記事の生成フロー</span></div>
-        <video src="assets/demo-writing.mp4" poster="assets/screen-writing.png" playsinline muted autoplay loop preload="none" aria-label="記事生成の操作デモ"></video>
-      </div>
-
-      <div class="why">
-        <div class="why-h">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0F7B54" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
-          <h3>AIが書いても上位に出る理由</h3>
-        </div>
-        <p>検索エンジンが見ているのは「誰が書いたか」ではなく「読者にとって価値があるか」。競合上位の分析結果を構成に反映しているため、検索意図に応える記事になります。</p>
-        <p class="stat"><b>半分以上</b><span>の記事が10位以内</span></p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ 07 BRIDGE ============ -->
-  <section class="band bridge">
-    <div class="wrap">
-      <div class="q">
-        <b>Q</b>
-        <p>でも、ツールを入れただけでは<br>変わらないのでは？</p>
-      </div>
-      <svg class="ar" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#6FD3EE" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v13M19 12l-7 7-7-7"/></svg>
-      <p class="a">出てくるのは分析結果ではなく、<br><em>「次に直す場所」</em>です。</p>
-      <p class="pill">競合と比べて、何をどう直すか</p>
-      <svg class="ar" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#6FD3EE" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v13M19 12l-7 7-7-7"/></svg>
-      <p class="d">狙うキーワードと対象ページから競合サイトを分析し、改善箇所と修正内容を指示書として提示します。判断に迷ったら、<b>チャットで相談もできます。</b></p>
-    </div>
-  </section>
-
-  <!-- ============ 08 RESULTS ============ -->
-  <section class="band res">
-    <div class="wrap">
-      <p class="eyebrow center">RESULTS</p>
-      <h2 class="center">様々な業種で<br>選ばれています</h2>
-
-      <ul class="cases">
-        <li>
-          <img src="assets/case-01.jpg" alt="" loading="lazy">
-          <div class="body">
-            <span class="tag">制作会社</span>
-            <p class="stat">検索流入 1日40→600</p>
-            <p class="cap">提案の質とスピードを高め、成果にもつながった活用事例</p>
-            <p class="co">株式会社アーツビー</p>
-          </div>
-        </li>
-        <li>
-          <img src="assets/case-02.jpg" alt="" loading="lazy">
-          <div class="body">
-            <span class="tag">マーケティング</span>
-            <p class="stat">クリック数 2.6倍<br>表示回数 3.3倍</p>
-            <p class="cap">煩雑な分析工数を削減し「迷わないSEO」へ</p>
-            <p class="co">株式会社Ving</p>
-          </div>
-        </li>
-        <li>
-          <img src="assets/case-03.jpg" alt="" loading="lazy">
-          <div class="body">
-            <span class="tag">デザイン</span>
-            <p class="stat">新規ユーザー<br>3ヶ月で10倍</p>
-            <p class="cap">AIミライデザイナーが実現したSEO成長戦略</p>
-            <p class="co">プラス・ムーブメント</p>
-          </div>
-        </li>
-        <li>
-          <img src="assets/case-09.jpg" alt="" loading="lazy">
-          <div class="body">
-            <span class="tag">EC</span>
-            <p class="stat">コラム流入<br>前年比180%</p>
-            <p class="cap">記事制作が進み、SEO施策が前進</p>
-            <p class="co">株式会社2JOY</p>
-          </div>
-        </li>
-        <li>
-          <img src="assets/case-08.jpg" alt="" loading="lazy">
-          <div class="body">
-            <span class="tag">アパレル</span>
-            <p class="stat">購入数 34%増</p>
-            <p class="cap">「パジャマ」「下着」で上位表示を実現</p>
-            <p class="co">株式会社チュチュアンナ</p>
-          </div>
-        </li>
-        <li>
-          <img src="assets/case-04.jpg" alt="" loading="lazy">
-          <div class="body">
-            <span class="tag">製造業</span>
-            <p class="stat">検索表示 1.5倍<br>クリック数 1.3倍</p>
-            <p class="cap">AIツールで週2回のブログ更新をルーティン化</p>
-            <p class="co">高田織物株式会社</p>
-          </div>
-        </li>
-        <li>
-          <img src="assets/case-05.jpg" alt="" loading="lazy">
-          <div class="body">
-            <span class="tag">広告代理店</span>
-            <p class="stat">SEO調査の時間を<br>30%削減</p>
-            <p class="cap">データで「根拠ある提案」を実現</p>
-            <p class="co">株式会社コーセイカン</p>
-          </div>
-        </li>
-        <li>
-          <img src="assets/case-06.jpg" alt="" loading="lazy">
-          <div class="body">
-            <span class="tag">広告代理店</span>
-            <p class="stat">広告提案に<br>SEOの根拠を</p>
-            <p class="cap">顧客満足度を高めた活用事例</p>
-            <p class="co">株式会社JIMOKURI</p>
-          </div>
-        </li>
-        <li>
-          <img src="assets/case-07.jpg" alt="" loading="lazy">
-          <div class="body">
-            <span class="tag">士業</span>
-            <p class="stat">記事3本→<br>月3〜4本へ</p>
-            <p class="cap">公開まで最短30分のペース改善</p>
-            <p class="co">PlusA税理士法人</p>
-          </div>
-        </li>
-      </ul>
-      <p class="swipe">← 横スワイプで9社の事例をご覧いただけます</p>
-
-      <ul class="badges">
-        <li><img src="assets/badge-01.png" alt="導入実績バッジ" loading="lazy"></li>
-        <li><img src="assets/badge-02.png" alt="導入実績バッジ" loading="lazy"></li>
-        <li><img src="assets/badge-03.png" alt="導入実績バッジ" loading="lazy"></li>
-      </ul>
-    </div>
-  </section>
-
-  <!-- ============ 09 FAQ ============ -->
-  <section class="band res faq">
-    <div class="wrap">
-      <h2 class="center">よくあるご質問</h2>
-      <div class="qa">
-        <details open>
-          <summary>SEOの知識がなくても使えますか？</summary>
-          <p class="ans">サイトを登録すると、サイトのデータをもとに今取り組むべき施策と、その修正内容が指示書として出ます。進め方に迷ったときはチャットでもご相談いただけます。</p>
-        </details>
-        <details>
-          <summary>作った記事はどうやって公開しますか？</summary>
-          <p class="ans">CMSとの直接連携はありません。生成した記事はコピー、またはHTML形式で出力して、自社のCMSで公開いただきます。</p>
-        </details>
-        <details>
-          <summary>AIが書いた記事でも上位表示できますか？</summary>
-          <p class="ans">検索エンジンが評価しているのは執筆者ではなく、読者にとって価値のある内容かどうかです。競合上位ページの分析結果を構成に反映しているため、検索意図に応える記事になります。実績として、作成した記事の半分以上が10位以内に入っています。</p>
-        </details>
-        <details>
-          <summary>どんな業種でも使えますか？</summary>
-          <p class="ans">製造業・EC・アパレル・士業・広告代理店・制作会社など、幅広い業種でご利用いただいています。サイトを登録すると事業内容がAIのコンテキストになるため、業種ごとの設定は不要です。</p>
-        </details>
-        <details>
-          <summary>サポートはどこまで相談できますか？</summary>
-          <!-- 【要確認】サポート範囲の最終文言 -->
-          <p class="ans">操作方法だけでなく、キーワード選定や診断結果の見方、次に取り組むべき施策についてもご相談いただけます。</p>
-        </details>
-        <details>
-          <summary>無料で試すことはできますか？</summary>
-          <!-- 【要確認】トライアル条件（期間・機能制限） -->
-          <p class="ans">無料トライアルをご用意しています。詳細は資料をご覧ください。</p>
-        </details>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ 10 CTA / FORM ============ -->
-  <section class="band end" id="cta">
-    <div class="wrap">
-      <p class="tag center" style="display:block">月3万円〜</p>
-      <h2 class="center">今取り組むべきSEOが、<br>分かる。</h2>
-      <p class="sub center">3分でわかる資料を無料でお送りします</p>
-      <img class="banner" src="assets/cta-banner.png" alt="yoriaiSEO サービス資料" loading="lazy">
-
-      <form class="form" id="contact-form">
-        <div class="fld">
-          <label for="q1">現在の課題は？<span class="req">必須</span></label>
-          <select id="q1" name="q1" required>
-            <option value="">選択してください</option>
-            <option>SEO対策の進め方が分からない</option>
-            <option>狙うべきキーワードが分からない</option>
-            <option>サイトやページの改善点が分からない</option>
-            <option>記事・コンテンツ作成に時間がかかる</option>
-            <option>AI検索対策のノウハウがない</option>
-            <option>その他</option>
-          </select>
-        </div>
-
-        <div class="fld">
-          <label for="q2">一番興味を持ったポイントは？<span class="req">必須</span></label>
-          <select id="q2" name="q2" required>
-            <option value="">選択してください</option>
-            <option>簡単にページの改善点を診断できること</option>
-            <option>検索順位や競合状況を確認できること</option>
-            <option>勝てるキーワードが見つかること</option>
-            <option>AIでSEOに特化した記事を作成できること</option>
-            <option>AI検索対策ができること</option>
-            <option>その他</option>
-          </select>
-        </div>
-
-        <fieldset class="fld">
-          <legend>無料トライアルを希望しますか？<span class="req">必須</span></legend>
-          <div class="radios">
-            <label><input type="radio" name="q3" value="はい" required>はい</label>
-            <label><input type="radio" name="q3" value="いいえ">いいえ</label>
-          </div>
-        </fieldset>
-
-        <div class="fld">
-          <label for="company">会社名<span class="req">必須</span></label>
-          <input id="company" name="company" type="text" autocomplete="organization" placeholder="株式会社○○" required>
-        </div>
-
-        <div class="fld">
-          <label for="name">氏名<span class="req">必須</span></label>
-          <input id="name" name="name" type="text" autocomplete="name" placeholder="山田　太郎" required>
-        </div>
-
-        <div class="fld">
-          <label for="email">メールアドレス<span class="req">必須</span></label>
-          <input id="email" name="email" type="email" autocomplete="email" placeholder="example@company.co.jp" required>
-        </div>
-
-        <div class="fld">
-          <label for="tel">電話番号<span class="req">必須</span></label>
-          <input id="tel" name="tel" type="tel" autocomplete="tel" placeholder="03-0000-0000" required>
-        </div>
-
-        <button class="cta" type="submit">
-          無料で資料をダウンロード
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12M6 14l6 6 6-6"/></svg>
-        </button>
-        <p class="priv">ご入力いただいた情報は、プライバシーポリシーに基づき適切に取り扱います。</p>
-      </form>
-    </div>
-  </section>
-
-</main>
-
-<div class="sticky" id="sticky-cta">
-  <a class="cta" href="#cta">3分でわかる資料を無料DL</a>
+<section style="padding: 72px 20px 72px; background: #F1F8F7; display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-direction: column; gap: 14px">
+<span aria-hidden="true" style="width: 28px; height: 3px; background: #1E6E73"></span>
+<h2 style="margin: 0; font-family: 'Shippori Mincho B1', 'Hiragino Mincho ProN', serif; font-weight: 800; font-size: 24px; line-height: 1.5; color: #14191C">リテラならAIの回答が、<br>プロンプトごとに<span style="color: #1E6E73">全部わかる。</span></h2>
+</div>
+<div style="border-radius: 14px; background: #FFFFFF; border: 1px solid #DCE6E5; box-shadow: 0 14px 34px rgba(30, 80, 90, 0.10); overflow: hidden">
+<div style="height: 26px; padding: 0 12px; display: flex; align-items: center; gap: 5px; border-bottom: 1px solid #EEF2F3"><span style="width: 7px; height: 7px; border-radius: 50%; background: #D5DCDE"></span><span style="width: 7px; height: 7px; border-radius: 50%; background: #D5DCDE"></span><span style="width: 7px; height: 7px; border-radius: 50%; background: #D5DCDE"></span></div>
+<div style="padding: 10px; background: #FFFFFF"><img src="img/screen-table.png" alt="自ブランドと競合ブランドのAIごとの言及率・引用率" style="display: block; width: 100%; height: auto; border-radius: 6px"></div>
 </div>
 
-<footer class="ft">
-  <div class="wrap">
-    <img src="assets/logo.png" alt="yoriaiSEO" width="104" height="28" loading="lazy">
-    <p>株式会社Cominka</p>
-  </div>
+<div style="display: flex; flex-direction: column; align-items: stretch; gap: 0">
+<div style="padding: 18px 16px; border-radius: 14px; background: #FFFFFF; border: 1px solid #DCE6E5; display: flex; align-items: center; gap: 16px">
+<div style="flex: none; width: 84px; height: 84px; border-radius: 12px; background: #EEF7F6; display: flex; align-items: center; justify-content: center">
+<svg width="64" height="64" viewBox="0 0 64 64" role="img" aria-label="自社と競合の順位の図"><circle cx="9" cy="17" r="6" fill="#FFFFFF" stroke="#14191C" stroke-width="1.5"></circle><text x="9" y="20.2" text-anchor="middle" font-family="Noto Sans JP, sans-serif" font-size="9" font-weight="700" fill="#14191C">1</text><rect x="20" y="12" width="38" height="10" rx="3" fill="#C9DEDB"></rect><circle cx="9" cy="33" r="6" fill="#1E6E73"></circle><text x="9" y="36.2" text-anchor="middle" font-family="Noto Sans JP, sans-serif" font-size="9" font-weight="700" fill="#FFFFFF">2</text><rect x="20" y="28" width="31" height="10" rx="3" fill="#1E6E73"></rect><circle cx="9" cy="49" r="6" fill="#FFFFFF" stroke="#14191C" stroke-width="1.5"></circle><text x="9" y="52.2" text-anchor="middle" font-family="Noto Sans JP, sans-serif" font-size="9" font-weight="700" fill="#14191C">3</text><rect x="20" y="44" width="22" height="10" rx="3" fill="#C9DEDB"></rect></svg>
+</div>
+<div style="min-width: 0; display: flex; flex-direction: column; gap: 4px">
+<span style="align-self: flex-start; padding: 4px 10px; border-radius: 999px; background: #1E6E73; color: #FFFFFF; font-size: 11px; font-weight: 700; letter-spacing: 0.1em; line-height: 1.2">STEP 1</span>
+<h3 style="margin: 0; font-size: 19px; font-weight: 700; line-height: 1.5; color: #14191C">見える</h3>
+<p style="margin: 0; font-size: 13.5px; line-height: 1.7; color: #3F4A4D">狙いたいプロンプトで、自社と競合が何番目に紹介されているか</p>
+</div>
+</div>
+<svg width="20" height="28" viewBox="0 0 20 28" aria-hidden="true" style="align-self: center; margin: 4px 0"><path d="M4 10l6 7 6-7" fill="none" stroke="#1E6E73" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+<div style="padding: 18px 16px; border-radius: 14px; background: #FFFFFF; border: 1px solid #DCE6E5; display: flex; align-items: center; gap: 16px">
+<div style="flex: none; width: 84px; height: 84px; border-radius: 12px; background: #EEF7F6; display: flex; align-items: center; justify-content: center">
+<svg width="64" height="64" viewBox="0 0 64 64" role="img" aria-label="ページを虫眼鏡で調べる図"><rect x="8" y="7" width="32" height="42" rx="3" fill="#FFFFFF" stroke="#14191C" stroke-width="1.8"></rect><path d="M14 16h20M14 23h20M14 30h12" stroke="#A9C3BF" stroke-width="2.4" stroke-linecap="round"></path><circle cx="40" cy="38" r="11.5" fill="#FFFFFF" stroke="#14191C" stroke-width="2.4"></circle><path d="M34 35h12M34 41h8" stroke="#1E6E73" stroke-width="3" stroke-linecap="round"></path><path d="M48.5 46.5l7.5 7.5" stroke="#14191C" stroke-width="4" stroke-linecap="round"></path></svg>
+</div>
+<div style="min-width: 0; display: flex; flex-direction: column; gap: 4px">
+<span style="align-self: flex-start; padding: 4px 10px; border-radius: 999px; background: #1E6E73; color: #FFFFFF; font-size: 11px; font-weight: 700; letter-spacing: 0.1em; line-height: 1.2">STEP 2</span>
+<h3 style="margin: 0; font-size: 19px; font-weight: 700; line-height: 1.5; color: #14191C">理由がわかる</h3>
+<p style="margin: 0; font-size: 13.5px; line-height: 1.7; color: #3F4A4D">なぜ競合が選ばれ、自社が選ばれないのか</p>
+</div>
+</div>
+<svg width="20" height="28" viewBox="0 0 20 28" aria-hidden="true" style="align-self: center; margin: 4px 0"><path d="M4 10l6 7 6-7" fill="none" stroke="#1E6E73" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+<div style="padding: 18px 16px; border-radius: 14px; background: #FFFFFF; border: 1.5px solid #1E6E73; display: flex; align-items: center; gap: 16px">
+<div style="flex: none; width: 84px; height: 84px; border-radius: 12px; background: #EEF7F6; display: flex; align-items: center; justify-content: center">
+<svg width="64" height="64" viewBox="0 0 64 64" role="img" aria-label="やることのチェックリストの図"><rect x="12" y="9" width="40" height="48" rx="4" fill="#FFFFFF" stroke="#14191C" stroke-width="1.8"></rect><rect x="24" y="5" width="16" height="8" rx="2" fill="#1E6E73"></rect><rect x="18" y="21" width="8" height="8" rx="1.5" fill="#1E6E73"></rect><path d="M19.8 25l2 2 3-3.8" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path><path d="M31 25h15" stroke="#14191C" stroke-width="2.2" stroke-linecap="round"></path><rect x="18" y="33" width="8" height="8" rx="1.5" fill="#1E6E73"></rect><path d="M19.8 37l2 2 3-3.8" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path><path d="M31 37h15" stroke="#14191C" stroke-width="2.2" stroke-linecap="round"></path><rect x="18.75" y="45.75" width="6.5" height="6.5" rx="1.5" fill="#FFFFFF" stroke="#14191C" stroke-width="1.5"></rect><path d="M31 49h10" stroke="#A9C3BF" stroke-width="2.2" stroke-linecap="round"></path></svg>
+</div>
+<div style="min-width: 0; display: flex; flex-direction: column; gap: 4px">
+<span style="align-self: flex-start; padding: 4px 10px; border-radius: 999px; background: #1E6E73; color: #FFFFFF; font-size: 11px; font-weight: 700; letter-spacing: 0.1em; line-height: 1.2">STEP 3</span>
+<h3 style="margin: 0; font-size: 19px; font-weight: 700; line-height: 1.5; color: #14191C">やることが決まる</h3>
+<p style="margin: 0; font-size: 13.5px; line-height: 1.7; color: #3F4A4D">掲載を依頼する記事、作る記事、伝える強み</p>
+</div>
+</div>
+</div>
+
+<div style="margin-top: 8px; padding: 20px 16px; border-radius: 16px; background: #FFFFFF; box-shadow: 0 14px 34px rgba(30, 80, 90, 0.10); display: flex; flex-direction: column; gap: 16px">
+<div style="padding: 14px 12px 12px; border-radius: 12px; background: #FFFFFF; border: 1px solid #DDE6E6; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 6px">
+<div style="display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 12px; color: #4F5D60; line-height: 1.4">LLMOコンサル</span>
+<span style="position: relative; font-family: 'Shippori Mincho B1', 'Hiragino Mincho ProN', serif; font-weight: 800; font-size: 18px; line-height: 1.3; color: #4F5D60; white-space: nowrap">月30万円〜<span aria-hidden="true" style="position: absolute; left: -2px; right: -2px; top: 52%; height: 2px; background: #E0525A; transform: rotate(-8deg)"></span></span>
+</div>
+<svg width="20" height="14" viewBox="0 0 22 14" fill="none" stroke="#14191C" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-bottom: 8px"><path d="M1 7h19M14 1l6 6-6 6"></path></svg>
+<div style="display: flex; flex-direction: column; align-items: flex-end">
+<span style="font-size: 12px; font-weight: 700; color: #17787A; line-height: 1.4">リテラなら</span>
+<span style="font-family: 'Shippori Mincho B1', 'Hiragino Mincho ProN', serif; font-weight: 800; color: #14191C; line-height: 1.1; white-space: nowrap"><span style="font-size: 19px">月</span><span style="font-size: 30px">8,100</span><span style="font-size: 17px">円から</span></span>
+</div>
+</div>
+<div style="height: 1px; background: #E6ECEC"></div>
+<p style="margin: 0; text-align: center; font-size: 12.5px; font-weight: 500; line-height: 1.6; color: #2A3336">9つのAIでの見え方を毎日チェック。施策の提案まで。</p>
+</div>
+<a href="#form" style="position: relative; display: block; margin-top: 14px; text-decoration: none; color: #FFFFFF">
+<span style="position: absolute; top: -15px; left: 0; right: 0; z-index: 1; display: flex; justify-content: center"><span style="padding: 6px 16px; border-radius: 10px; background: #FFFFFF; border: 2px solid #3E4FCB; box-shadow: 0 6px 14px rgba(40, 50, 140, 0.18); color: #1C2766; font-size: 13px; font-weight: 900; line-height: 1.3; letter-spacing: 0.02em; white-space: nowrap">サービス資料＋LLMO完全攻略マニュアル</span></span>
+<span style="min-height: 76px; padding: 24px 18px 12px; box-sizing: border-box; border-radius: 999px; background: linear-gradient(100deg, #2C6BDB 0%, #7550E0 100%); box-shadow: 0 14px 28px rgba(70, 90, 220, 0.30); display: flex; align-items: center; justify-content: center; gap: 14px">
+<span style="font-size: 21px; font-weight: 900; line-height: 1.3; letter-spacing: 0.04em">無料で資料を見る</span>
+<span style="flex: none; width: 32px; height: 32px; border-radius: 50%; background: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#3E4FCB" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span>
+</span>
+</a>
+</div>
+</section>
+
+<section style="padding: 72px 20px 72px; background: #FFFFFF; display: flex; flex-direction: column; gap: 36px">
+<div style="display: flex; flex-direction: column; gap: 14px">
+<span aria-hidden="true" style="width: 28px; height: 3px; background: #1E6E73"></span>
+<h2 style="margin: 0; font-family: 'Shippori Mincho B1', 'Hiragino Mincho ProN', serif; font-weight: 800; font-size: 28px; line-height: 1.5; color: #14191C">リテラでできること</h2>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 14px">
+<p style="margin: 0; display: flex; align-items: center; gap: 10px; line-height: 1"><span style="font-family: 'Shippori Mincho B1', 'Hiragino Mincho ProN', serif; font-weight: 800; font-size: 30px; color: #1E6E73">1.</span><span style="padding: 5px 10px; border-radius: 4px; background: #E3F1EF; color: #17585B; font-size: 13px; font-weight: 700; letter-spacing: 0.08em">計測</span></p>
+<h3 style="margin: 0; font-size: 19px; font-weight: 700; line-height: 1.55; color: #14191C">狙いたいプロンプトごとに、AIの回答を<br>毎日チェック</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.85; color: #3F4A4D">「おすすめ〇〇は？」のような<strong style="font-weight: 700; color: #14191C">プロンプト登録</strong>で、<strong style="font-weight: 700; color: #14191C; background: linear-gradient(transparent 60%, #C6E8E3 60%)">9つのAI(ChatGPT、Gemini、Googleなど)での紹介のされ方を毎日記録</strong>します。対策の前後の変化も<strong style="font-weight: 700; color: #14191C">グラフで可視化</strong>。</p>
+<figure style="position: relative; margin: 0; padding: 4px 6px 18px 0">
+<div aria-hidden="true" style="position: absolute; left: 10%; right: 10%; bottom: 0; height: 55%; border-radius: 50%; background: radial-gradient(ellipse at center, rgba(46, 150, 145, 0.38) 0%, rgba(46, 150, 145, 0) 70%); filter: blur(14px)"></div>
+<div aria-hidden="true" style="position: absolute; left: 14px; right: 0; top: 18px; bottom: 8px; border-radius: 16px; background: linear-gradient(135deg, #CDEBE6 0%, #DCD6F6 100%)"></div>
+<div style="position: relative; border-radius: 14px; background: #FFFFFF; border: 1px solid rgba(196, 210, 216, 0.9); box-shadow: 0 1px 2px rgba(20, 40, 50, 0.06), 0 10px 20px rgba(30, 70, 90, 0.10), 0 28px 50px rgba(30, 70, 90, 0.14); overflow: hidden">
+<div style="height: 28px; padding: 0 12px; display: flex; align-items: center; gap: 6px; background: #F6F8F9; border-bottom: 1px solid #E8EDEF"><span style="width: 8px; height: 8px; border-radius: 50%; background: #F08A80"></span><span style="width: 8px; height: 8px; border-radius: 50%; background: #F3C566"></span><span style="width: 8px; height: 8px; border-radius: 50%; background: #7CCB86"></span></div>
+<video src="media/measure.mp4" poster="media/measure_poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="ブランド別の言及率グラフの画面" style="display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; background: #F7FBFA"></video>
+</div>
+</figure>
+</div>
+
+<div style="height: 1px; background: #E6ECEC"></div>
+
+<div style="display: flex; flex-direction: column; gap: 14px">
+<p style="margin: 0; display: flex; align-items: center; gap: 10px; line-height: 1"><span style="font-family: 'Shippori Mincho B1', 'Hiragino Mincho ProN', serif; font-weight: 800; font-size: 30px; color: #1E6E73">2.</span><span style="padding: 5px 10px; border-radius: 4px; background: #E3F1EF; color: #17585B; font-size: 13px; font-weight: 700; letter-spacing: 0.08em">分析</span></p>
+<h3 style="margin: 0; font-size: 19px; font-weight: 700; line-height: 1.55; color: #14191C">AIが参考にしているページが分かる</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.85; color: #3F4A4D"><strong style="font-weight: 700; color: #14191C">AIが回答のためによく読んでいるページ</strong>と、<br>そこに載っている<strong style="font-weight: 700; color: #14191C; background: linear-gradient(transparent 60%, #C6E8E3 60%)">会社名やサービス名を一覧で確認</strong>できます。<br>比較メディアなのか、商品・サービスページなのか<br>といった<strong style="font-weight: 700; color: #14191C">カテゴリーまで可視化</strong>。</p>
+<figure style="position: relative; margin: 0; padding: 4px 6px 18px 0">
+<div aria-hidden="true" style="position: absolute; left: 10%; right: 10%; bottom: 0; height: 55%; border-radius: 50%; background: radial-gradient(ellipse at center, rgba(46, 150, 145, 0.38) 0%, rgba(46, 150, 145, 0) 70%); filter: blur(14px)"></div>
+<div aria-hidden="true" style="position: absolute; left: 14px; right: 0; top: 18px; bottom: 8px; border-radius: 16px; background: linear-gradient(135deg, #CDEBE6 0%, #DCD6F6 100%)"></div>
+<div style="position: relative; border-radius: 14px; background: #FFFFFF; border: 1px solid rgba(196, 210, 216, 0.9); box-shadow: 0 1px 2px rgba(20, 40, 50, 0.06), 0 10px 20px rgba(30, 70, 90, 0.10), 0 28px 50px rgba(30, 70, 90, 0.14); overflow: hidden">
+<div style="height: 28px; padding: 0 12px; display: flex; align-items: center; gap: 6px; background: #F6F8F9; border-bottom: 1px solid #E8EDEF"><span style="width: 8px; height: 8px; border-radius: 50%; background: #F08A80"></span><span style="width: 8px; height: 8px; border-radius: 50%; background: #F3C566"></span><span style="width: 8px; height: 8px; border-radius: 50%; background: #7CCB86"></span></div>
+<video src="media/analyze.mp4" poster="media/analyze_poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="AIが引用しているURLの一覧画面" style="display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; background: #F7FBFA"></video>
+</div>
+</figure>
+</div>
+
+<div style="height: 1px; background: #E6ECEC"></div>
+
+<div style="display: flex; flex-direction: column; gap: 14px">
+<p style="margin: 0; display: flex; align-items: center; gap: 10px; line-height: 1"><span style="font-family: 'Shippori Mincho B1', 'Hiragino Mincho ProN', serif; font-weight: 800; font-size: 30px; color: #1E6E73">3.</span><span style="padding: 5px 10px; border-radius: 4px; background: #E3F1EF; color: #17585B; font-size: 13px; font-weight: 700; letter-spacing: 0.08em">施策提案</span></p>
+<h3 style="margin: 0; font-size: 19px; font-weight: 700; line-height: 1.55; color: #14191C">選ばれるためにやることが、具体的に分かる</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.85; color: #3F4A4D"><strong style="font-weight: 700; color: #14191C">メディアに掲載を依頼</strong>するのか、<strong style="font-weight: 700; color: #14191C">自社でどんな記事を書く</strong>のか。<br>計測と分析から、<strong style="font-weight: 700; color: #14191C; background: linear-gradient(transparent 60%, #C6E8E3 60%)">実施すべき施策を提案</strong>。</p>
+<figure style="position: relative; margin: 0; padding: 4px 6px 18px 0">
+<div aria-hidden="true" style="position: absolute; left: 10%; right: 10%; bottom: 0; height: 55%; border-radius: 50%; background: radial-gradient(ellipse at center, rgba(46, 150, 145, 0.38) 0%, rgba(46, 150, 145, 0) 70%); filter: blur(14px)"></div>
+<div aria-hidden="true" style="position: absolute; left: 14px; right: 0; top: 18px; bottom: 8px; border-radius: 16px; background: linear-gradient(135deg, #CDEBE6 0%, #DCD6F6 100%)"></div>
+<div style="position: relative; border-radius: 14px; background: #FFFFFF; border: 1px solid rgba(196, 210, 216, 0.9); box-shadow: 0 1px 2px rgba(20, 40, 50, 0.06), 0 10px 20px rgba(30, 70, 90, 0.10), 0 28px 50px rgba(30, 70, 90, 0.14); overflow: hidden">
+<div style="height: 28px; padding: 0 12px; display: flex; align-items: center; gap: 6px; background: #F6F8F9; border-bottom: 1px solid #E8EDEF"><span style="width: 8px; height: 8px; border-radius: 50%; background: #F08A80"></span><span style="width: 8px; height: 8px; border-radius: 50%; background: #F3C566"></span><span style="width: 8px; height: 8px; border-radius: 50%; background: #7CCB86"></span></div>
+<video src="media/actions.mp4" poster="media/actions_poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="AIに選ばれるための施策の画面" style="display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; background: #F7FBFA"></video>
+</div>
+</figure>
+</div>
+
+<div style="padding: 18px 20px; border-radius: 12px; background: #F1F8F7; display: flex; align-items: flex-start; gap: 12px">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1E6E73" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 3px"><path d="M12 5v14M5 12h14"></path></svg>
+<p style="margin: 0; font-size: 14px; line-height: 1.8; color: #2A3336">そのほか、<strong style="font-weight: 700; color: #14191C">AI記事作成、検索順位・AIOの計測</strong>も、<span style="text-decoration: underline; text-decoration-color: #1E6E73; text-decoration-thickness: 2px; text-underline-offset: 4px">同じツールで使えます</span>。</p>
+</div>
+</section>
+
+<section style="position: relative; padding: 72px 20px 72px; background: #F4F2FB; overflow: hidden">
+<div aria-hidden="true" style="position: absolute; right: -80px; top: 0; width: 380px; height: 320px; background: rgba(222, 214, 250, 0.7); clip-path: polygon(30% 0, 100% 0, 100% 100%, 0 45%)"></div>
+<div style="position: relative; display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-direction: column; gap: 16px">
+<span aria-hidden="true" style="width: 28px; height: 3px; background: #1E6E73"></span>
+<h2 style="margin: 0; font-family: 'Shippori Mincho B1', 'Hiragino Mincho ProN', serif; font-weight: 800; font-size: 32px; line-height: 1.45; color: #14191C">見るだけでなく、<br><span style="display: inline-block; margin-top: 6px; padding: 0 10px 4px; background: #1E6E73; color: #FFFFFF; white-space: nowrap">記事作成から公開まで。</span></h2>
+<p style="margin: 0; font-size: 15px; line-height: 1.85; color: #3F4A4D">施策提案で見つかった「作るべき記事」は、そのままリテラで書けます。</p>
+</div>
+<figure style="position: relative; margin: 0; padding: 4px 6px 18px 0">
+<div aria-hidden="true" style="position: absolute; left: 10%; right: 10%; bottom: 0; height: 55%; border-radius: 50%; background: radial-gradient(ellipse at center, rgba(117, 80, 224, 0.38) 0%, rgba(117, 80, 224, 0) 70%); filter: blur(14px)"></div>
+<div aria-hidden="true" style="position: absolute; left: 14px; right: 0; top: 18px; bottom: 8px; border-radius: 16px; background: linear-gradient(135deg, #DCD6F6 0%, #CDEBE6 100%)"></div>
+<div style="position: relative; border-radius: 14px; background: #FFFFFF; border: 1px solid rgba(196, 210, 216, 0.9); box-shadow: 0 1px 2px rgba(20, 40, 50, 0.06), 0 10px 20px rgba(30, 70, 90, 0.10), 0 28px 50px rgba(30, 70, 90, 0.14); overflow: hidden">
+<div style="height: 28px; padding: 0 12px; display: flex; align-items: center; gap: 6px; background: #F6F8F9; border-bottom: 1px solid #E8EDEF"><span style="width: 8px; height: 8px; border-radius: 50%; background: #F08A80"></span><span style="width: 8px; height: 8px; border-radius: 50%; background: #F3C566"></span><span style="width: 8px; height: 8px; border-radius: 50%; background: #7CCB86"></span></div>
+<video src="media/writing.mp4" poster="media/writing_poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="記事の提案から作成までの画面" style="display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; background: #F7FBFA"></video>
+</div>
+</figure>
+
+<div style="display: flex; flex-direction: column; align-items: stretch">
+<div style="padding: 18px 20px; border-radius: 14px; background: #FFFFFF; border: 1px solid #E0DCF0; display: flex; flex-direction: column; gap: 6px">
+<span style="align-self: flex-start; padding: 4px 10px; border-radius: 999px; background: #1E6E73; color: #FFFFFF; font-size: 11px; font-weight: 700; letter-spacing: 0.1em; line-height: 1.2">STEP 1</span>
+<h3 style="margin: 0; font-size: 19px; font-weight: 700; line-height: 1.5; color: #14191C">記事を提案</h3>
+<p style="margin: 0; font-size: 14px; line-height: 1.75; color: #3F4A4D">狙うキーワードに合わせて、タイトルと見出しまで揃った状態で提案</p>
+</div>
+<svg width="20" height="28" viewBox="0 0 20 28" aria-hidden="true" style="align-self: center; margin: 4px 0"><path d="M4 10l6 7 6-7" fill="none" stroke="#1E6E73" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+<div style="padding: 18px 20px; border-radius: 14px; background: #FFFFFF; border: 1px solid #E0DCF0; display: flex; flex-direction: column; gap: 6px">
+<span style="align-self: flex-start; padding: 4px 10px; border-radius: 999px; background: #1E6E73; color: #FFFFFF; font-size: 11px; font-weight: 700; letter-spacing: 0.1em; line-height: 1.2">STEP 2</span>
+<h3 style="margin: 0; font-size: 19px; font-weight: 700; line-height: 1.5; color: #14191C">自動でライティング</h3>
+<p style="margin: 0; font-size: 14px; line-height: 1.75; color: #3F4A4D">OKを押すだけで本文を作成。見出しごとの図解画像も</p>
+</div>
+<svg width="20" height="28" viewBox="0 0 20 28" aria-hidden="true" style="align-self: center; margin: 4px 0"><path d="M4 10l6 7 6-7" fill="none" stroke="#1E6E73" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+<div style="padding: 18px 20px; border-radius: 14px; background: #FFFFFF; border: 1.5px solid #1E6E73; display: flex; flex-direction: column; gap: 6px">
+<span style="align-self: flex-start; padding: 4px 10px; border-radius: 999px; background: #1E6E73; color: #FFFFFF; font-size: 11px; font-weight: 700; letter-spacing: 0.1em; line-height: 1.2">STEP 3</span>
+<h3 style="margin: 0; font-size: 19px; font-weight: 700; line-height: 1.5; color: #14191C">WordPressなどへ自動投稿</h3>
+<p style="margin: 0; font-size: 14px; line-height: 1.75; color: #3F4A4D">完成した記事を、そのまま自社サイトに投稿</p>
+</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 14px">
+<h3 style="margin: 0; display: flex; align-items: center; gap: 12px; font-size: 16px; font-weight: 700; line-height: 1.5; color: #14191C"><span>記事の質を上げる機能</span><span aria-hidden="true" style="flex: 1; height: 1px; background: #D3CDE8"></span></h3>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+<div style="padding: 16px 12px; border-radius: 12px; background: #FFFFFF; border: 1px solid #E0DCF0; display: flex; flex-direction: column; gap: 10px">
+<span style="width: 34px; height: 34px; border-radius: 50%; background: #E3F1EF; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1E6E73" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h10M4 12h16M4 18h7"></path><circle cx="17" cy="6" r="2.2"></circle><circle cx="14" cy="18" r="2.2"></circle></svg></span>
+<span style="font-size: 13.5px; font-weight: 700; line-height: 1.6; color: #14191C">ChatGPT・Gemini・<br><span style="white-space: nowrap; letter-spacing: -0.01em">ClaudeからAIを選べる</span></span>
+</div>
+<div style="padding: 16px 12px; border-radius: 12px; background: #FFFFFF; border: 1px solid #E0DCF0; display: flex; flex-direction: column; gap: 10px">
+<span style="width: 34px; height: 34px; border-radius: 50%; background: #E3F1EF; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1E6E73" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5zM20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5z"></path></svg></span>
+<span style="font-size: 13.5px; font-weight: 700; line-height: 1.6; color: #14191C">自社の資料やサイトを<br>学習させて書ける</span>
+</div>
+<div style="padding: 16px 12px; border-radius: 12px; background: #FFFFFF; border: 1px solid #E0DCF0; display: flex; flex-direction: column; gap: 10px">
+<span style="width: 34px; height: 34px; border-radius: 50%; background: #E3F1EF; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1E6E73" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"></circle><path d="M3.5 12h17M12 3.5c2.4 2.4 3.5 5.2 3.5 8.5s-1.1 6.1-3.5 8.5c-2.4-2.4-3.5-5.2-3.5-8.5s1.1-6.1 3.5-8.5z"></path></svg></span>
+<span style="font-size: 13.5px; font-weight: 700; line-height: 1.6; color: #14191C">ウェブ検索で<br>最新情報を反映</span>
+</div>
+<div style="padding: 16px 12px; border-radius: 12px; background: #FFFFFF; border: 1px solid #E0DCF0; display: flex; flex-direction: column; gap: 10px">
+<span style="width: 34px; height: 34px; border-radius: 50%; background: #E3F1EF; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1E6E73" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8M4 4v4h4M4 13a8 8 0 0 0 14.3 4.9L20 16M20 20v-4h-4"></path></svg></span>
+<span style="font-size: 13.5px; font-weight: 700; line-height: 1.6; color: #14191C">既存記事の<br>リライトも可能</span>
+</div>
+</div>
+<p style="margin: 0; font-size: 12px; line-height: 1.6; color: #4F5D60">※使える機能はプランにより異なります</p>
+</div>
+</div>
+</section>
+
+<section style="padding: 72px 20px 72px; background: #FFFFFF; display: flex; flex-direction: column; gap: 22px">
+<div style="display: flex; flex-direction: column; gap: 14px">
+<span aria-hidden="true" style="width: 28px; height: 3px; background: #1E6E73"></span>
+<h2 style="margin: 0; font-family: 'Shippori Mincho B1', 'Hiragino Mincho ProN', serif; font-weight: 800; font-size: 27px; line-height: 1.55; color: #14191C">実際にAI言及率が<br><span style="background: linear-gradient(transparent 62%, #BDE5E0 62%)">こんなに伸びています</span></h2>
+<div style="padding: 14px 16px; border-radius: 12px; background: #F1F8F7; font-size: 13px; line-height: 1.8; color: #2A3336"><strong style="display: block; margin-bottom: 2px; font-size: 13.5px; color: #1E6E73">グラフの見方</strong>「おすすめの〇〇は？」とAIに聞いたとき、<br>自社が回答に出てきた割合（週ごと）です。<br>100%＝その週の計測で毎回おすすめに出た状態です。</div>
+</div>
+<div style="padding: 20px 16px 14px; border-radius: 16px; background: #FFFFFF; border: 1px solid #DCE6E5; box-shadow: 0 12px 30px rgba(30, 80, 90, 0.08); display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap"><span style="padding: 5px 12px; border-radius: 999px; background: #E3F1EF; color: #17585B; font-size: 12px; font-weight: 700; line-height: 1.4">業種：住宅系</span><span style="font-size: 11px; color: #4F5D60">GoogleのAI検索</span></div>
+<div style="display: flex; align-items: stretch; gap: 8px">
+<div style="flex: 1; padding: 10px 6px; border-radius: 10px; background: #F3F5F6; display: flex; flex-direction: column; align-items: center; gap: 2px; text-align: center"><span style="font-size: 11px; font-weight: 700; color: #4F5D60">対策前</span><span style="font-size: 12px; font-weight: 700; color: #3F4A4D">たまに出る程度</span><span style="font-family: 'Shippori Mincho B1', 'Hiragino Mincho ProN', serif; font-weight: 800; font-size: 24px; line-height: 1.2; color: #6B777A; white-space: nowrap">最大20%</span></div>
+<div style="flex: none; display: flex; align-items: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#E0313D" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></div>
+<div style="flex: 1.2; padding: 10px 6px; border-radius: 10px; background: #E3F3F0; border: 1.5px solid #1E6E73; display: flex; flex-direction: column; align-items: center; gap: 2px; text-align: center"><span style="font-size: 11px; font-weight: 700; color: #17787A">現在</span><span style="font-size: 12px; font-weight: 900; color: #14191C">毎回おすすめ</span><span style="font-family: 'Shippori Mincho B1', 'Hiragino Mincho ProN', serif; font-weight: 800; font-size: 34px; line-height: 1.1; color: #1E6E73">100%</span></div>
+</div>
+<div style="border-radius: 10px; border: 1px solid #E3EAEA; overflow: hidden"><img src="img/graph-housing-note.png" alt="住宅系で、AIのおすすめに出た割合の推移" style="display: block; width: 100%; height: auto"></div>
+</div>
+<div style="padding: 20px 16px 14px; border-radius: 16px; background: #FFFFFF; border: 1px solid #DCE6E5; box-shadow: 0 12px 30px rgba(30, 80, 90, 0.08); display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap"><span style="padding: 5px 12px; border-radius: 999px; background: #E3F1EF; color: #17585B; font-size: 12px; font-weight: 700; line-height: 1.4">業種：教育</span><span style="font-size: 11px; color: #4F5D60">ChatGPT・Gemini・GoogleのAI検索</span></div>
+<div style="display: flex; align-items: stretch; gap: 8px">
+<div style="flex: 1; padding: 10px 6px; border-radius: 10px; background: #F3F5F6; display: flex; flex-direction: column; align-items: center; gap: 2px; text-align: center"><span style="font-size: 11px; font-weight: 700; color: #4F5D60">対策前</span><span style="font-size: 12px; font-weight: 700; color: #3F4A4D">ほぼ出ない</span><span style="font-family: 'Shippori Mincho B1', 'Hiragino Mincho ProN', serif; font-weight: 800; font-size: 24px; line-height: 1.2; color: #6B777A; white-space: nowrap">0〜14%</span></div>
+<div style="flex: none; display: flex; align-items: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#E0313D" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></div>
+<div style="flex: 1.2; padding: 10px 6px; border-radius: 10px; background: #E3F3F0; border: 1.5px solid #1E6E73; display: flex; flex-direction: column; align-items: center; gap: 2px; text-align: center"><span style="font-size: 11px; font-weight: 700; color: #17787A">現在</span><span style="font-size: 12px; font-weight: 900; color: #14191C">3つのAIすべてで</span><span style="font-family: 'Shippori Mincho B1', 'Hiragino Mincho ProN', serif; font-weight: 800; font-size: 34px; line-height: 1.1; color: #1E6E73">100%</span></div>
+</div>
+<div style="border-radius: 10px; border: 1px solid #E3EAEA; overflow: hidden"><img src="img/graph-education-note.png" alt="教育で、AIのおすすめに出た割合の推移" style="display: block; width: 100%; height: auto"></div>
+</div>
+<div style="padding: 20px 16px 14px; border-radius: 16px; background: #FFFFFF; border: 1px solid #DCE6E5; box-shadow: 0 12px 30px rgba(30, 80, 90, 0.08); display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap"><span style="padding: 5px 12px; border-radius: 999px; background: #E3F1EF; color: #17585B; font-size: 12px; font-weight: 700; line-height: 1.4">業種：B2BのSaaS</span><span style="font-size: 11px; color: #4F5D60">GoogleのAI検索</span></div>
+<div style="display: flex; align-items: stretch; gap: 8px">
+<div style="flex: 1; padding: 10px 6px; border-radius: 10px; background: #F3F5F6; display: flex; flex-direction: column; align-items: center; gap: 2px; text-align: center"><span style="font-size: 11px; font-weight: 700; color: #4F5D60">対策前</span><span style="font-size: 12px; font-weight: 700; color: #3F4A4D">まったく出ない</span><span style="font-family: 'Shippori Mincho B1', 'Hiragino Mincho ProN', serif; font-weight: 800; font-size: 24px; line-height: 1.2; color: #6B777A; white-space: nowrap">0%</span></div>
+<div style="flex: none; display: flex; align-items: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#E0313D" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></div>
+<div style="flex: 1.2; padding: 10px 6px; border-radius: 10px; background: #E3F3F0; border: 1.5px solid #1E6E73; display: flex; flex-direction: column; align-items: center; gap: 2px; text-align: center"><span style="font-size: 11px; font-weight: 700; color: #17787A">現在</span><span style="font-size: 12px; font-weight: 900; color: #14191C">毎回おすすめ</span><span style="font-family: 'Shippori Mincho B1', 'Hiragino Mincho ProN', serif; font-weight: 800; font-size: 34px; line-height: 1.1; color: #1E6E73">100%</span></div>
+</div>
+<div style="border-radius: 10px; border: 1px solid #E3EAEA; overflow: hidden"><img src="img/graph-saas-note.png" alt="B2BのSaaSで、AIのおすすめに出た割合の推移" style="display: block; width: 100%; height: auto"></div>
+</div>
+<p style="margin: 0; font-size: 11px; line-height: 1.7; color: #6B777A">※リテラ利用企業の計測結果。成果を保証するものではありません。</p>
+</section>
+
+<section style="padding: 72px 20px 72px; background: #F1F8F7; display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; flex-direction: column; gap: 14px">
+<span aria-hidden="true" style="width: 28px; height: 3px; background: #1E6E73"></span>
+<h2 style="margin: 0; font-family: 'Shippori Mincho B1', 'Hiragino Mincho ProN', serif; font-weight: 800; font-size: 27px; line-height: 1.5; color: #14191C">こんな方におすすめです</h2>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<div style="padding: 16px 18px; border-radius: 12px; background: #FFFFFF; display: flex; align-items: flex-start; gap: 12px">
+<span style="flex: none; width: 24px; height: 24px; margin-top: 2px; border-radius: 50%; background: #1E6E73; display: flex; align-items: center; justify-content: center"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>
+<span style="font-size: 15px; font-weight: 500; line-height: 1.7; color: #14191C">オウンドメディアや自社サイトを運営している</span>
+</div>
+<div style="padding: 16px 18px; border-radius: 12px; background: #FFFFFF; display: flex; align-items: flex-start; gap: 12px">
+<span style="flex: none; width: 24px; height: 24px; margin-top: 2px; border-radius: 50%; background: #1E6E73; display: flex; align-items: center; justify-content: center"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>
+<span style="font-size: 15px; font-weight: 500; line-height: 1.7; color: #14191C">SEO・LLMOで本気で集客力を高めるため、<br>社内でリソースをかけられる</span>
+</div>
+<div style="padding: 16px 18px; border-radius: 12px; background: #FFFFFF; display: flex; align-items: flex-start; gap: 12px">
+<span style="flex: none; width: 24px; height: 24px; margin-top: 2px; border-radius: 50%; background: #1E6E73; display: flex; align-items: center; justify-content: center"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>
+<span style="font-size: 15px; font-weight: 500; line-height: 1.7; color: #14191C">コンサルに頼らず、根拠を見ながら自社で運用したい</span>
+</div>
+<div style="padding: 16px 18px; border-radius: 12px; background: #FFFFFF; display: flex; align-items: flex-start; gap: 12px">
+<span style="flex: none; width: 24px; height: 24px; margin-top: 2px; border-radius: 50%; background: #1E6E73; display: flex; align-items: center; justify-content: center"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>
+<span style="font-size: 15px; font-weight: 500; line-height: 1.7; color: #14191C">顧客のSEO・LLMO支援を行うための<br>計測と分析を行いたい</span>
+</div>
+</div>
+<p style="margin: 0; font-size: 13px; line-height: 1.8; color: #3F4A4D">これからWeb集客を始める方より、すでに施策を回していて成果を伸ばしたい方に向いています。</p>
+</section>
+
+<section style="padding: 72px 20px 72px; background: #FFFFFF; display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; flex-direction: column; gap: 14px">
+<span aria-hidden="true" style="width: 28px; height: 3px; background: #1E6E73"></span>
+<h2 style="margin: 0; font-family: 'Shippori Mincho B1', 'Hiragino Mincho ProN', serif; font-weight: 800; font-size: 27px; line-height: 1.5; color: #14191C">よくある質問</h2>
+</div>
+<div style="display: flex; flex-direction: column; gap: 12px">
+<details style="border-radius: 14px; border: 1px solid #DCE6E5; overflow: hidden; background: #FFFFFF">
+<summary style="min-height: 56px; padding: 16px 18px; box-sizing: border-box; background: #F1F8F7; display: flex; align-items: flex-start; gap: 10px; font-size: 15px; font-weight: 700; line-height: 1.6; color: #14191C; cursor: pointer"><span style="flex: none; font-family: 'Shippori Mincho B1', 'Hiragino Mincho ProN', serif; font-weight: 800; font-size: 18px; line-height: 1.35; color: #1E6E73">Q.</span><span style="flex: 1">料金はいくらですか？</span><svg class="faq-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1E6E73" stroke-width="2.4" stroke-linecap="round" aria-hidden="true" style="flex: none; margin-top: 3px"><path d="M12 5v14M5 12h14"></path></svg></summary>
+<p style="margin: 0; padding: 16px 18px; display: flex; align-items: flex-start; gap: 10px; font-size: 14px; line-height: 1.85; color: #3F4A4D"><span style="flex: none; font-family: 'Shippori Mincho B1', 'Hiragino Mincho ProN', serif; font-weight: 800; font-size: 18px; line-height: 1.45; color: #8A9598">A.</span><span>グロース月8,100円、アドバンス月27,000円です（税別・年払いの場合）。月払いはそれぞれ9,000円、30,000円。詳細な施策まで分かるアドバンスがおすすめです。初期費用は0円で、無料トライアルもあります。</span></p>
+</details>
+<details style="border-radius: 14px; border: 1px solid #DCE6E5; overflow: hidden; background: #FFFFFF">
+<summary style="min-height: 56px; padding: 16px 18px; box-sizing: border-box; background: #F1F8F7; display: flex; align-items: flex-start; gap: 10px; font-size: 15px; font-weight: 700; line-height: 1.6; color: #14191C; cursor: pointer"><span style="flex: none; font-family: 'Shippori Mincho B1', 'Hiragino Mincho ProN', serif; font-weight: 800; font-size: 18px; line-height: 1.35; color: #1E6E73">Q.</span><span style="flex: 1">なぜそんなに安いのですか？</span><svg class="faq-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1E6E73" stroke-width="2.4" stroke-linecap="round" aria-hidden="true" style="flex: none; margin-top: 3px"><path d="M12 5v14M5 12h14"></path></svg></summary>
+<p style="margin: 0; padding: 16px 18px; display: flex; align-items: flex-start; gap: 10px; font-size: 14px; line-height: 1.85; color: #3F4A4D"><span style="flex: none; font-family: 'Shippori Mincho B1', 'Hiragino Mincho ProN', serif; font-weight: 800; font-size: 18px; line-height: 1.45; color: #8A9598">A.</span><span>開発・デザイン・マーケティングを代表が自ら担い、使いやすさにこだわってサポートにかかるコストを抑えているためです。<br>良いモノ・サービスが正当に評価され、多額の広告費をかけなくても、消費者に届く世界を目指しています。</span></p>
+</details>
+<details style="border-radius: 14px; border: 1px solid #DCE6E5; overflow: hidden; background: #FFFFFF">
+<summary style="min-height: 56px; padding: 16px 18px; box-sizing: border-box; background: #F1F8F7; display: flex; align-items: flex-start; gap: 10px; font-size: 15px; font-weight: 700; line-height: 1.6; color: #14191C; cursor: pointer"><span style="flex: none; font-family: 'Shippori Mincho B1', 'Hiragino Mincho ProN', serif; font-weight: 800; font-size: 18px; line-height: 1.35; color: #1E6E73">Q.</span><span style="flex: 1">代理店でも使えますか？</span><svg class="faq-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1E6E73" stroke-width="2.4" stroke-linecap="round" aria-hidden="true" style="flex: none; margin-top: 3px"><path d="M12 5v14M5 12h14"></path></svg></summary>
+<p style="margin: 0; padding: 16px 18px; display: flex; align-items: flex-start; gap: 10px; font-size: 14px; line-height: 1.85; color: #3F4A4D"><span style="flex: none; font-family: 'Shippori Mincho B1', 'Hiragino Mincho ProN', serif; font-weight: 800; font-size: 18px; line-height: 1.45; color: #8A9598">A.</span><span>はい。マーケティング会社・代理店の方にも多くご利用いただいています。ロゴを変えた共有リンクで、お客様に計測画面をお見せすることもできます。</span></p>
+</details>
+</div>
+</section>
+
+<section id="form" style="position: relative; padding: 72px 20px 64px; background: #0F1719; color: #FFFFFF; overflow: hidden">
+<div aria-hidden="true" style="position: absolute; left: -60px; top: 60px; width: 540px; height: 460px; background: rgba(46, 140, 135, 0.18); clip-path: polygon(0 55%, 100% 5%, 100% 30%, 0 80%)"></div>
+<div aria-hidden="true" style="position: absolute; left: -60px; top: 900px; width: 540px; height: 460px; background: rgba(117, 80, 224, 0.14); clip-path: polygon(0 40%, 100% 0, 100% 22%, 0 65%)"></div>
+<div style="position: relative; display: flex; flex-direction: column; gap: 28px">
+<h2 style="margin: 0; font-family: 'Shippori Mincho B1', 'Hiragino Mincho ProN', serif; font-weight: 800; font-size: 26px; line-height: 1.6; color: #FFFFFF">このマニュアルを見ながら<br>リテラを使えば、<br>AIに選ばれる可能性は、<br><span style="display: inline-block; margin-top: 6px; padding: 0 12px 4px; background: #1E7F7C; font-size: 32px; line-height: 1.45">ぐっと上がる。</span></h2>
+
+<div aria-label="リテラ サービス資料とLLMO完全攻略マニュアルの表紙" style="position: relative; margin: 4px 0 0; display: flex; flex-direction: column">
+<div aria-hidden="true" style="position: absolute; left: 10%; right: 10%; top: 30%; bottom: 0; border-radius: 50%; background: radial-gradient(ellipse at center, rgba(46, 160, 150, 0.30) 0%, rgba(46, 160, 150, 0) 70%); filter: blur(16px)"></div>
+<figure style="position: relative; align-self: flex-start; width: 82%; margin: 0">
+<span style="position: absolute; top: -11px; left: 12px; z-index: 2; padding: 3px 10px; border-radius: 999px; background: #0F1719; border: 1px solid rgba(255,255,255,0.7); font-size: 11px; font-weight: 700; line-height: 1.4; letter-spacing: 0.08em; color: #FFFFFF">資料</span>
+<img src="img/cover-service.jpg" alt="リテラ サービス資料の表紙" width="800" height="450" style="display: block; width: 100%; height: auto; border-radius: 6px; box-shadow: 0 2px 4px rgba(0,0,0,0.25), 0 18px 36px rgba(0,0,0,0.45)">
+</figure>
+<span aria-hidden="true" style="position: relative; z-index: 3; align-self: center; margin: -22px 0 -22px; width: 40px; height: 40px; border-radius: 50%; background: #FFFFFF; color: #0F1719; display: flex; align-items: center; justify-content: center; font-size: 24px; font-weight: 900; line-height: 1; box-shadow: 0 6px 16px rgba(0,0,0,0.35)">＋</span>
+<figure style="position: relative; align-self: flex-end; width: 82%; margin: 0">
+<span style="position: absolute; top: -11px; left: 12px; z-index: 2; padding: 3px 10px; border-radius: 999px; background: #1E7F7C; font-size: 11px; font-weight: 700; line-height: 1.4; letter-spacing: 0.08em; color: #FFFFFF">特典</span>
+<img src="img/cover-manual.jpg" alt="LLMO完全攻略マニュアルの表紙" width="800" height="449" style="display: block; width: 100%; height: auto; border-radius: 6px; box-shadow: 0 2px 4px rgba(0,0,0,0.25), 0 18px 36px rgba(0,0,0,0.45)">
+</figure>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 10px">
+<div style="padding: 18px 18px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.22); background: rgba(255,255,255,0.04); display: flex; flex-direction: column; gap: 6px">
+<span style="align-self: flex-start; padding: 3px 10px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.6); font-size: 11px; font-weight: 700; line-height: 1.4; letter-spacing: 0.08em; color: #FFFFFF">資料</span>
+<h3 style="margin: 0; font-size: 18px; font-weight: 700; line-height: 1.5; color: #FFFFFF">リテラ サービス資料</h3>
+<p style="margin: 0; font-size: 13px; line-height: 1.75; color: #C2CFD0">機能、料金、使い方の流れ</p>
+</div>
+<div style="padding: 18px 18px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.22); background: rgba(255,255,255,0.04); display: flex; flex-direction: column; gap: 6px">
+<span style="align-self: flex-start; padding: 3px 10px; border-radius: 999px; background: #1E7F7C; font-size: 11px; font-weight: 700; line-height: 1.4; letter-spacing: 0.08em; color: #FFFFFF">特典</span>
+<h3 style="margin: 0; font-size: 18px; font-weight: 700; line-height: 1.5; color: #FFFFFF">LLMO完全攻略マニュアル</h3>
+<p style="margin: 0; font-size: 13px; line-height: 1.75; color: #C2CFD0">AIが会社／サービスを選ぶ仕組み／今日からできる具体的な施策／運用の手順</p>
+</div>
+</div>
+
+<div style="padding: 14px 12px 12px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.22); background: rgba(255,255,255,0.05); display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 6px">
+<div style="display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 12px; color: #C2CFD0; line-height: 1.4">LLMOコンサル</span>
+<span style="position: relative; font-family: 'Shippori Mincho B1', 'Hiragino Mincho ProN', serif; font-weight: 800; font-size: 18px; line-height: 1.3; color: #C2CFD0; white-space: nowrap">月30万円〜<span aria-hidden="true" style="position: absolute; left: -2px; right: -2px; top: 52%; height: 2px; background: #F06A72; transform: rotate(-8deg)"></span></span>
+</div>
+<svg width="20" height="14" viewBox="0 0 22 14" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-bottom: 8px"><path d="M1 7h19M14 1l6 6-6 6"></path></svg>
+<div style="display: flex; flex-direction: column; align-items: flex-end">
+<span style="font-size: 12px; font-weight: 700; color: #7FD6CC; line-height: 1.4">リテラなら</span>
+<span style="font-family: 'Shippori Mincho B1', 'Hiragino Mincho ProN', serif; font-weight: 800; color: #FFFFFF; line-height: 1.1; white-space: nowrap"><span style="font-size: 19px">月</span><span style="font-size: 30px">8,100</span><span style="font-size: 17px">円から</span></span>
+</div>
+</div>
+<div style="height: 1px; background: rgba(255,255,255,0.16)"></div>
+<p style="margin: 0; text-align: center; font-size: 12.5px; font-weight: 500; line-height: 1.6; color: #E4ECEC">9つのAIでの見え方を毎日チェック。施策の提案まで。</p>
+</div>
+
+<form id="lp-form" style="padding: 24px 18px 20px; border-radius: 16px; background: #FFFFFF; color: #14191C; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<label for="f-company" style="display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; line-height: 1.4">会社名<span style="padding: 2px 6px; border-radius: 4px; background: #C4314B; color: #FFFFFF; font-size: 10px; font-weight: 700; line-height: 1.3">必須</span></label>
+<input id="f-company" name="company" type="text" autocomplete="organization" required style="height: 50px; padding: 0 14px; box-sizing: border-box; border: 1px solid #C9D3D5; border-radius: 8px; background: #F8FAFA; font-size: 16px; font-family: inherit; color: #14191C">
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<label for="f-name" style="display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; line-height: 1.4">お名前<span style="padding: 2px 6px; border-radius: 4px; background: #C4314B; color: #FFFFFF; font-size: 10px; font-weight: 700; line-height: 1.3">必須</span></label>
+<input id="f-name" name="name" type="text" autocomplete="name" required style="height: 50px; padding: 0 14px; box-sizing: border-box; border: 1px solid #C9D3D5; border-radius: 8px; background: #F8FAFA; font-size: 16px; font-family: inherit; color: #14191C">
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<label for="f-mail" style="display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; line-height: 1.4">メールアドレス<span style="padding: 2px 6px; border-radius: 4px; background: #C4314B; color: #FFFFFF; font-size: 10px; font-weight: 700; line-height: 1.3">必須</span></label>
+<input id="f-mail" name="email" type="email" autocomplete="email" required style="height: 50px; padding: 0 14px; box-sizing: border-box; border: 1px solid #C9D3D5; border-radius: 8px; background: #F8FAFA; font-size: 16px; font-family: inherit; color: #14191C">
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<label for="f-tel" style="display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; line-height: 1.4">電話番号<span style="padding: 2px 6px; border-radius: 4px; background: #C4314B; color: #FFFFFF; font-size: 10px; font-weight: 700; line-height: 1.3">必須</span></label>
+<input id="f-tel" name="tel" type="tel" autocomplete="tel" required style="height: 50px; padding: 0 14px; box-sizing: border-box; border: 1px solid #C9D3D5; border-radius: 8px; background: #F8FAFA; font-size: 16px; font-family: inherit; color: #14191C">
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<label for="f-issue" style="display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; line-height: 1.4">現在の課題<span style="padding: 2px 6px; border-radius: 4px; background: #C4314B; color: #FFFFFF; font-size: 10px; font-weight: 700; line-height: 1.3">必須</span></label>
+<select id="f-issue" name="issue" required style="padding: 12px 14px; box-sizing: border-box; border: 1px solid #C9D3D5; border-radius: 8px; background: #F8FAFA; font-size: 16px; line-height: 1.6; font-family: inherit; color: #14191C; appearance: auto">
+<option value="" disabled selected>選択してください</option>
+<option value="AI検索対策の進め方が分からない">AI検索対策の進め方が分からない</option>
+<option value="AI検索での成果を追えていない">AI検索での成果を追えていない</option>
+<option value="どのプロンプトでAIに出るか分からない">どのプロンプトでAIに出るか分からない</option>
+<option value="競合に負けている理由が分からない">競合に負けている理由が分からない</option>
+<option value="その他">その他</option>
+</select>
+</div>
+<button type="submit" style="position: relative; display: block; width: 100%; margin-top: 22px; padding: 0; border: 0; background: none; color: #FFFFFF; font-family: inherit; cursor: pointer">
+<span style="position: absolute; top: -15px; left: 0; right: 0; z-index: 1; display: flex; justify-content: center"><span style="padding: 6px 14px; border-radius: 10px; background: #FFFFFF; border: 2px solid #3E4FCB; box-shadow: 0 6px 14px rgba(40, 50, 140, 0.18); color: #1C2766; font-size: 12.5px; font-weight: 900; line-height: 1.3; letter-spacing: 0.02em; white-space: nowrap">サービス資料＋LLMO完全攻略マニュアル</span></span>
+<span style="min-height: 76px; padding: 24px 16px 12px; box-sizing: border-box; border-radius: 999px; background: linear-gradient(100deg, #2C6BDB 0%, #7550E0 100%); box-shadow: 0 14px 28px rgba(70, 90, 220, 0.30); display: flex; align-items: center; justify-content: center; gap: 12px">
+<span style="font-size: 20px; font-weight: 900; line-height: 1.3; letter-spacing: 0.04em">無料で資料を見る</span>
+<span style="flex: none; width: 30px; height: 30px; border-radius: 50%; background: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#3E4FCB" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span>
+</span>
+</button>
+</form>
+</div>
+</section>
+
+<footer style="padding: 24px 20px 28px; background: #FFFFFF; display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 12px; line-height: 1.5; color: #4F5D60">
+<span>運営：株式会社BringFlower</span>
+<span aria-hidden="true" style="width: 1px; height: 12px; background: #B9C5C6"></span>
+<a href="https://www.bring-flower.com/privacy-policy/" style="color: #4F5D60">プライバシーポリシー</a>
 </footer>
 
-<!-- EmailJS SDK -->
+</div>
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 <script>
-  // SDKの読み込みに失敗しても、以降のスクリプト（追従CTA）が止まらないようにする
-  if (typeof emailjs !== 'undefined') emailjs.init('EP-hfSXZ05nhzr9ZJ');
-
-  document.getElementById('contact-form').addEventListener('submit', function(e) {
-    e.preventDefault();
-
-    var form = this;
-    var btn = form.querySelector('button[type="submit"]');
-
-    // SDKが読み込めていない場合は、黙って再読み込みさせずに知らせる
-    if (typeof emailjs === 'undefined') {
-      alert('送信機能の読み込みに失敗しました。通信環境をご確認のうえ、ページを再読み込みしてお試しください。');
-      return;
-    }
-
-    btn.disabled = true;
-    btn.textContent = '送信中...';
-
-    var q1Select = form.querySelector('[name="q1"]');
-    var q2Select = form.querySelector('[name="q2"]');
-    var q3Radio = form.querySelector('[name="q3"]:checked');
-
-    var params = {
-      q1: q1Select.options[q1Select.selectedIndex].text,
-      q2: q2Select.options[q2Select.selectedIndex].text,
-      q3: q3Radio ? q3Radio.value : '',
-      company: form.querySelector('[name="company"]').value,
-      name: form.querySelector('[name="name"]').value,
-      email: form.querySelector('[name="email"]').value,
-      tel: form.querySelector('[name="tel"]').value,
-      page_url: window.location.href
-    };
-
-    emailjs.send('service_vnyk47y', 'template_k8l1l39', params)
-      .then(function() {
-        window.location.href = 'thanks.html';
-      })
-      .catch(function(err) {
-        btn.disabled = false;
-        btn.textContent = '無料で資料をダウンロード';
-        alert('送信に失敗しました。時間をおいて再度お試しください。');
-        console.error('EmailJS Error:', err);
-      });
+emailjs.init('EP-hfSXZ05nhzr9ZJ');
+document.getElementById('lp-form').addEventListener('submit', function(e) {
+  e.preventDefault();
+  var btn = this.querySelector('button[type="submit"]');
+  btn.disabled = true;
+  emailjs.send('service_vnyk47y', 'template_ok95j52', {
+    company: this.company.value,
+    name: this.name.value,
+    email: this.email.value,
+    tel: this.tel.value,
+    issue: this.issue.value,
+    page_url: window.location.href
+  }).then(function() {
+    window.location.href = 'thanks.html';
+  }, function(err) {
+    alert('送信に失敗しました。もう一度お試しください。');
+    btn.disabled = false;
   });
-
-  // 動画: 自動再生＋ループ。画面外では止めて通信と電池を節約する
-  // （autoplay属性も付けてあるので、JSが落ちても自動再生・ループは効きます）
-  (function() {
-    var vids = document.querySelectorAll('video');
-    if (!vids.length) return;
-    var play = function(v) { var p = v.play(); if (p && p.catch) p.catch(function(){}); };
-    if (!('IntersectionObserver' in window)) { [].forEach.call(vids, play); return; }
-    var io = new IntersectionObserver(function(entries) {
-      entries.forEach(function(en) {
-        if (en.isIntersecting) play(en.target);
-        else en.target.pause();
-      });
-    }, { threshold: 0.2, rootMargin: '200px 0px' });
-    [].forEach.call(vids, function(v) { io.observe(v); });
-  })();
-
-  // 追従CTA: フォーム到達でフェードアウト
-  (function() {
-    var sticky = document.getElementById('sticky-cta');
-    var cta = document.getElementById('cta');
-    if (!sticky || !cta) return;
-    var observer = new IntersectionObserver(function(entries) {
-      sticky.classList.toggle('is-hidden', entries[0].isIntersecting);
-    }, { threshold: 0 });
-    observer.observe(cta);
-  })();
+});
 </script>
 </body>
 </html>
